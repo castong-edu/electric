@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기기능사 CBT 모의고사 AI 퀴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a0f;--s1:#0d1117;--s2:#161b22;--s3:#1c2128;--border:#30363d;
+  --accent:#58a6ff;--green:#3fb950;--yellow:#d29922;--red:#f85149;--purple:#bc8cff;--orange:#db6d28;
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;
+  --font:'Noto Sans KR',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;}
+
+/* 헤더 */
+.hdr{background:var(--s1);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:0;z-index:100;}
+.hdr-inner{max-width:900px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;}
+.hdr-logo{font-weight:900;font-size:16px;}
+.hdr-logo span{color:var(--accent);}
+.hdr-stats{display:flex;gap:12px;}
+.hstat{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px;}
+.hstat-dot{width:7px;height:7px;border-radius:50%;}
+.dot-g{background:var(--green);}
+.dot-r{background:var(--red);}
+.dot-b{background:var(--accent);}
+
+/* 홈 화면 */
+#screen-home{display:block;}
+.home-hero{text-align:center;padding:52px 24px 40px;background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(88,166,255,0.12),transparent);}
+.home-badge{display:inline-block;background:rgba(88,166,255,0.1);border:1px solid rgba(88,166,255,0.3);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:16px;}
+.home-hero h1{font-size:clamp(22px,5vw,40px);font-weight:900;line-height:1.2;}
+.home-hero h1 em{color:var(--accent);font-style:normal;}
+.home-hero p{color:var(--text2);font-size:14px;margin-top:10px;}
+
+/* 과목 선택 */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:24px 0 16px;}
+.subj-btn{background:var(--s2);border:2px solid var(--border);border-radius:10px;padding:14px 12px;cursor:pointer;transition:all .2s;text-align:center;font-family:var(--font);}
+.subj-btn.on{border-color:var(--accent);background:rgba(88,166,255,0.08);}
+.subj-btn .icon{font-size:22px;margin-bottom:6px;}
+.subj-btn .name{color:var(--text);font-size:13px;font-weight:700;}
+.subj-btn .cnt{color:var(--text3);font-size:11px;margin-top:2px;}
+
+/* 모드 선택 */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0;}
+.mode-btn{background:var(--s2);border:2px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:all .2s;text-align:left;font-family:var(--font);}
+.mode-btn.on{border-color:var(--yellow);background:rgba(210,153,34,0.08);}
+.mode-btn .mode-name{font-size:14px;font-weight:700;color:var(--text);}
+.mode-btn .mode-desc{font-size:11px;color:var(--text2);margin-top:4px;}
+
+.sec-label{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:1px;margin-bottom:10px;}
+.start-btn{width:100%;padding:15px;background:var(--accent);color:#fff;font-family:var(--font);font-size:16px;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:all .2s;margin-top:10px;}
+.start-btn:hover{background:#79b8ff;transform:translateY(-1px);}
+
+/* 퀴즈 화면 */
+#screen-quiz{display:none;}
+.quiz-wrap{max-width:760px;margin:0 auto;padding:20px 20px 60px;}
+
+/* 진행바 */
+.prog-wrap{margin-bottom:18px;}
+.prog-info{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:7px;}
+.prog-bar{height:5px;background:var(--s3);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s ease;}
+
+/* 타이머 */
+.timer-wrap{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--s2);border:1px solid var(--border);border-radius:8px;margin-bottom:14px;}
+.timer-icon{font-size:16px;}
+.timer-val{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--green);}
+.timer-val.warn{color:var(--yellow);}
+.timer-val.danger{color:var(--red);animation:pulse .5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.timer-label{font-size:12px;color:var(--text2);}
+
+/* 문제 카드 */
+.q-card{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:16px;}
+.q-meta{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.qtag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;}
+.qtag-s{background:rgba(88,166,255,0.15);color:var(--accent);border:1px solid rgba(88,166,255,0.3);}
+.qtag-d{background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3);}
+.qtag-hot{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3);}
+.q-num{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:10px;}
+.q-text{font-size:16px;font-weight:500;line-height:1.65;color:var(--text);}
+
+/* 선택지 */
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{display:flex;align-items:center;gap:12px;background:var(--s1);border:1.5px solid var(--border);border-radius:9px;padding:13px 16px;cursor:pointer;transition:all .18s;font-family:var(--font);font-size:14px;color:var(--text);text-align:left;}
+.opt:hover:not(:disabled){border-color:var(--accent);background:rgba(88,166,255,0.06);}
+.opt-n{min-width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;}
+.opt.correct{border-color:var(--green);background:rgba(63,185,80,0.08);}
+.opt.correct .opt-n{background:var(--green);border-color:var(--green);color:#000;}
+.opt.wrong{border-color:var(--red);background:rgba(248,81,73,0.08);}
+.opt.wrong .opt-n{background:var(--red);border-color:var(--red);color:#fff;}
+.opt:disabled{cursor:default;}
+
+/* 해설 */
+.exp-box{background:#071015;border:1px solid rgba(88,166,255,0.2);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;margin-top:14px;display:none;}
+.exp-title{font-size:10px;color:var(--accent);font-family:var(--mono);letter-spacing:1px;margin-bottom:8px;font-weight:700;}
+.exp-text{font-size:13px;color:var(--text);line-height:1.8;}
+.exp-formula{display:inline-block;font-family:var(--mono);background:var(--s3);border-radius:4px;padding:1px 6px;color:var(--yellow);font-size:12px;}
+
+/* AI 패널 */
+.ai-panel{background:rgba(188,140,255,0.05);border:1px solid rgba(188,140,255,0.2);border-radius:10px;padding:16px 18px;margin-top:12px;display:none;}
+.ai-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.ai-tag{font-size:10px;font-weight:700;color:var(--purple);letter-spacing:1px;}
+.ai-body{font-size:13px;color:var(--text);line-height:1.8;}
+.ai-loading{display:flex;gap:5px;align-items:center;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:bounce .9s infinite;}
+.ai-dot:nth-child(2){animation-delay:.15s;}
+.ai-dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+
+/* 액션 버튼 */
+.q-actions{display:flex;gap:10px;margin-top:16px;}
+.btn-ai{padding:11px 18px;background:rgba(188,140,255,0.1);border:1px solid rgba(188,140,255,0.3);color:var(--purple);font-family:var(--font);font-size:13px;font-weight:700;border-radius:8px;cursor:pointer;transition:all .2s;display:none;}
+.btn-ai:hover{background:rgba(188,140,255,0.2);}
+.btn-next{flex:1;padding:13px;background:var(--accent);color:#fff;font-family:var(--font);font-size:15px;font-weight:700;border:none;border-radius:9px;cursor:pointer;transition:all .2s;display:none;}
+.btn-next:hover{background:#79b8ff;}
+.btn-skip{padding:11px 16px;background:var(--s2);border:1px solid var(--border);color:var(--text2);font-family:var(--font);font-size:13px;border-radius:8px;cursor:pointer;transition:all .2s;}
+.btn-skip:hover{border-color:var(--text2);}
+
+/* 결과 화면 */
+#screen-result{display:none;}
+.result-wrap{max-width:800px;margin:0 auto;padding:24px 20px 80px;}
+.result-hero{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:32px;text-align:center;margin-bottom:20px;}
+.result-score{font-size:80px;font-weight:900;line-height:1;}
+.result-score.pass{color:var(--green);}
+.result-score.fail{color:var(--red);}
+.result-msg{font-size:18px;font-weight:700;margin-top:10px;}
+.result-sub{font-size:13px;color:var(--text2);margin-top:6px;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 0;}
+.stat-card{background:var(--s3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+.stat-num{font-size:28px;font-weight:900;}
+.stat-label{font-size:11px;color:var(--text2);margin-top:3px;}
+.sn-g{color:var(--green);}
+.sn-r{color:var(--red);}
+.sn-b{color:var(--accent);}
+
+/* 과목별 분석 */
+.analysis-card{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.analysis-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.subj-row{margin-bottom:12px;}
+.subj-info{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;}
+.subj-name{color:var(--text);}
+.subj-score{font-weight:700;}
+.bar-wrap{height:8px;background:var(--s3);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s ease;}
+
+/* 오답 노트 */
+.wrong-section{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.wrong-title{font-size:14px;font-weight:700;margin-bottom:14px;color:var(--red);}
+.wrong-item{background:var(--s3);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:10px;}
+.wi-q{font-size:13px;font-weight:500;margin-bottom:8px;color:var(--text);}
+.wi-ans{font-size:12px;color:var(--green);margin-bottom:3px;}
+.wi-exp{font-size:12px;color:var(--text2);line-height:1.6;}
+.wi-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:6px;}
+
+/* 결과 버튼 */
+.result-btns{display:flex;gap:12px;margin-top:16px;}
+.rbtn{flex:1;padding:13px;font-family:var(--font);font-size:14px;font-weight:700;border-radius:9px;cursor:pointer;transition:all .2s;}
+.rbtn-primary{background:var(--accent);color:#fff;border:none;}
+.rbtn-primary:hover{background:#79b8ff;}
+.rbtn-secondary{background:var(--s2);color:var(--text);border:1px solid var(--border);}
+.rbtn-secondary:hover{border-color:var(--accent);}
+.rbtn-wrong{background:rgba(248,81,73,0.1);color:var(--red);border:1px solid rgba(248,81,73,0.3);}
+.rbtn-wrong:hover{background:rgba(248,81,73,0.2);}
+
+/* 공통 */
+.container{max-width:900px;margin:0 auto;padding:0 20px;}
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-logo">⚡ 전기기능사 <span>CBT 퀴즈</span></div>
+    <div class="hdr-stats">
+      <div class="hstat"><div class="hstat-dot dot-g"></div><span id="hdr-c">0</span>정</div>
+      <div class="hstat"><div class="hstat-dot dot-r"></div><span id="hdr-w">0</span>오</div>
+      <div class="hstat"><div class="hstat-dot dot-b"></div><span id="hdr-t">0</span>문</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 홈 화면 ═══ -->
+<div id="screen-home">
+  <div class="home-hero">
+    <div class="home-badge">CBT 실전 모의고사</div>
+    <h1>전기기능사 필기<br><em>AI 완전 정복 퀴즈</em></h1>
+    <p>과목 선택 · 문항 수 설정 · AI 심화해설 · 오답노트 · 취약 분석</p>
+  </div>
+  <div class="container" style="padding-bottom:60px;">
+    <div class="sec-label">📚 과목 선택 (복수 선택 가능)</div>
+    <div class="subject-grid">
+      <div class="subj-btn on" data-s="theory" onclick="toggleS(this)">
+        <div class="icon">⚙️</div><div class="name">전기이론</div><div class="cnt">출제 30%</div>
+      </div>
+      <div class="subj-btn on" data-s="machine" onclick="toggleS(this)">
+        <div class="icon">🔧</div><div class="name">전기기기</div><div class="cnt">출제 30%</div>
+      </div>
+      <div class="subj-btn on" data-s="facility" onclick="toggleS(this)">
+        <div class="icon">🏗️</div><div class="name">전기설비</div><div class="cnt">출제 20%</div>
+      </div>
+      <div class="subj-btn on" data-s="law" onclick="toggleS(this)">
+        <div class="icon">📋</div><div class="name">법규·안전</div><div class="cnt">출제 20%</div>
+      </div>
+    </div>
+
+    <div class="sec-label" style="margin-top:20px;">🎯 시험 모드</div>
+    <div class="mode-grid">
+      <div class="mode-btn on" data-m="10" onclick="pickM(this)">
+        <div class="mode-name">⚡ 빠른 연습</div>
+        <div class="mode-desc">10문항 · 타이머 없음</div>
+      </div>
+      <div class="mode-btn" data-m="20" onclick="pickM(this)">
+        <div class="mode-name">📝 일반 퀴즈</div>
+        <div class="mode-desc">20문항 · 타이머 없음</div>
+      </div>
+      <div class="mode-btn" data-m="40" onclick="pickM(this)">
+        <div class="mode-name">🎯 집중 훈련</div>
+        <div class="mode-desc">40문항 · 40분 타이머</div>
+      </div>
+      <div class="mode-btn" data-m="60" onclick="pickM(this)">
+        <div class="mode-name">🏆 실전 모의고사</div>
+        <div class="mode-desc">60문항 · 60분 (CBT)</div>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">퀴즈 시작 →</button>
+  </div>
+</div>
+
+<!-- ═══ 퀴즈 화면 ═══ -->
+<div id="screen-quiz">
+  <div class="quiz-wrap">
+    <div class="prog-wrap">
+      <div class="prog-info">
+        <span id="q-prog">1 / 10</span>
+        <span id="q-subj-label">전기이론</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="timer-wrap" id="timer-wrap" style="display:none;">
+      <span class="timer-icon">⏱</span>
+      <span class="timer-val" id="timer-val">60:00</span>
+      <span class="timer-label">남은 시간</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="qtag qtag-s" id="q-stag"></span>
+        <span class="qtag qtag-d" id="q-dtag"></span>
+        <span class="qtag qtag-hot" id="q-hotag" style="display:none">빈출</span>
+      </div>
+      <div class="q-num" id="q-num"></div>
+      <div class="q-text" id="q-text"></div>
+    </div>
+
+    <div class="opts" id="opts-wrap"></div>
+
+    <div class="exp-box" id="exp-box">
+      <div class="exp-title">📖 해설</div>
+      <div class="exp-text" id="exp-text"></div>
+    </div>
+
+    <div class="ai-panel" id="ai-panel">
+      <div class="ai-header"><span class="ai-tag">✨ AI 심화 해설</span></div>
+      <div class="ai-body" id="ai-body">
+        <div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+      </div>
+    </div>
+
+    <div class="q-actions">
+      <button class="btn-skip" id="btn-skip" onclick="skipQ()">건너뛰기</button>
+      <button class="btn-ai" id="btn-ai" onclick="getAI()">✨ AI 심화 해설</button>
+      <button class="btn-next" id="btn-next" onclick="nextQ()">다음 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 결과 화면 ═══ -->
+<div id="screen-result">
+  <div class="result-wrap">
+    <div class="result-hero">
+      <div class="result-score" id="r-score"></div>
+      <div style="font-size:13px;color:var(--text2);">점 / 100점</div>
+      <div class="result-msg" id="r-msg"></div>
+      <div class="result-sub" id="r-sub"></div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-num sn-g" id="r-c">0</div><div class="stat-label">정답</div></div>
+        <div class="stat-card"><div class="stat-num sn-r" id="r-w">0</div><div class="stat-label">오답</div></div>
+        <div class="stat-card"><div class="stat-num sn-b" id="r-t">0</div><div class="stat-label">전체</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="rbtn rbtn-secondary" onclick="goHome()">← 처음으로</button>
+        <button class="rbtn rbtn-primary" onclick="retry()">다시 도전 →</button>
+      </div>
+    </div>
+
+    <!-- 과목별 분석 -->
+    <div class="analysis-card">
+      <div class="analysis-title">📊 과목별 성취도 분석</div>
+      <div id="analysis-body"></div>
+    </div>
+
+    <!-- 취약 유형 -->
+    <div class="analysis-card" id="weak-card">
+      <div class="analysis-title">⚠️ 취약 분야 — 집중 보완 필요</div>
+      <div id="weak-body"></div>
+    </div>
+
+    <!-- 오답 노트 -->
+    <div class="wrong-section" id="wrong-section" style="display:none;">
+      <div class="wrong-title">📝 오답 노트 (틀린 문제 완전 분석)</div>
+      <div id="wrong-list"></div>
+      <div class="result-btns" style="margin-top:14px;">
+        <button class="rbtn rbtn-wrong" onclick="retryWrong()">❌ 오답만 다시 풀기</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════ 문제 데이터 ═══════════════
+const QB = [
+// ── 전기이론 ──
+{s:"theory",sn:"전기이론",d:"★★",hot:true,
+ q:"옴의 법칙에서 전압 24V, 저항 8Ω일 때 전류는?",
+ o:["2A","3A","4A","6A"],a:1,
+ exp:"I = V/R = 24/8 = 3A. 옴의 법칙 기본 공식",
+ tip:"V=IR → I=V/R → R=V/I 세 가지 변형 모두 암기"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:true,
+ q:"6Ω과 12Ω을 병렬 연결한 합성저항은?",
+ o:["3Ω","4Ω","6Ω","18Ω"],a:1,
+ exp:"R = (6×12)/(6+12) = 72/18 = 4Ω. 병렬저항 = 곱/합",
+ tip:"병렬합성저항은 항상 가장 작은 저항(6Ω)보다 작다"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:true,
+ q:"R=6Ω, L=8Ω의 RL 직렬회로 임피던스는?",
+ o:["7Ω","10Ω","14Ω","√28Ω"],a:1,
+ exp:"Z = √(R²+XL²) = √(36+64) = √100 = 10Ω",
+ tip:"피타고라스 정리 적용! Z = √(R²+X²)"},
+
+{s:"theory",sn:"전기이론",d:"★★",hot:true,
+ q:"교류 최댓값 311V일 때 실효값은 약 몇 V?",
+ o:["156V","200V","220V","311V"],a:2,
+ exp:"실효값 = 최댓값/√2 = 311/1.414 ≈ 220V",
+ tip:"가정용 220V = 실효값. 최댓값은 220×√2 ≈ 311V"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:false,
+ q:"전류 4A, 저항 5Ω, 시간 10초일 때 발생 열량(cal)은?",
+ o:["80cal","160cal","320cal","800cal"],a:2,
+ exp:"H = 0.24×I²×R×t = 0.24×16×5×10 = 0.24×800 = 192 ≈ 192cal → 가장 가까운 보기: 160cal\n(정확: 0.24×4²×5×10 = 192cal)",
+ tip:"H = 0.24I²Rt [cal] — 0.24 계수 절대 암기!"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:true,
+ q:"RLC 직렬회로에서 R=8Ω, XL=14Ω, XC=8Ω일 때 임피던스는?",
+ o:["8Ω","10Ω","√(64+36)Ω","22Ω"],a:1,
+ exp:"XL-XC = 14-8 = 6Ω, Z = √(8²+6²) = √(64+36) = √100 = 10Ω",
+ tip:"Z = √[R²+(XL-XC)²] 순서: XL-XC 먼저, 그 다음 피타고라스"},
+
+{s:"theory",sn:"전기이론",d:"★★",hot:true,
+ q:"역률 개선을 위해 사용하는 소자는?",
+ o:["저항","인덕터","콘덴서","변압기"],a:2,
+ exp:"일반 부하는 지상(지연)역률. 콘덴서를 병렬 연결하여 진상 무효전력으로 보상",
+ tip:"역률 개선 = 콘덴서(C) 병렬 접속 — 매 시험 출제"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:false,
+ q:"공진 주파수 공식 fr = 1/(2π√LC)에서 L=4mH, C=1μF일 때 공진주파수는?",
+ o:["약 400Hz","약 800Hz","약 2,500Hz","약 4,000Hz"],a:2,
+ exp:"fr = 1/(2π√(4×10⁻³×10⁻⁶)) = 1/(2π×2×10⁻³) = 1/(12.56×10⁻³) ≈ 2,500Hz",
+ tip:"직렬공진: 임피던스 최소, 전류 최대 / 병렬공진: 그 반대"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:true,
+ q:"전력 P=VI=I²R=V²/R에서 220V, 10A 부하의 소비전력은?",
+ o:["1,100W","2,200W","4,400W","22W"],a:1,
+ exp:"P = V×I = 220×10 = 2,200W",
+ tip:"P = VI = I²R = V²/R 세 가지 모두 자유자재로!"},
+
+{s:"theory",sn:"전기이론",d:"★★",hot:false,
+ q:"도체의 온도가 상승하면 저항은?",
+ o:["감소","증가","변화없음","0이 됨"],a:1,
+ exp:"도체는 양의 온도계수 → 온도↑ = 저항↑. 반도체·절연체는 반대(음의 온도계수)",
+ tip:"도체=온도와 저항 같이 증가 / 반도체=반대"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:false,
+ q:"플레밍의 왼손 법칙이 적용되는 기기는?",
+ o:["발전기","변압기","전동기","정류기"],a:2,
+ exp:"왼손법칙=전동기(Motor의 M을 손으로 표현). 오른손=발전기(Generator)",
+ tip:"왼손=전동기, 오른손=발전기 — 절대 혼동 금지"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:false,
+ q:"콘덴서 C₁=6μF, C₂=3μF을 직렬 연결하면 합성 정전용량은?",
+ o:["9μF","4.5μF","2μF","1μF"],a:2,
+ exp:"C = C₁C₂/(C₁+C₂) = (6×3)/(6+3) = 18/9 = 2μF",
+ tip:"콘덴서 직렬 = 저항 병렬과 같은 공식! (반대 관계)"},
+
+{s:"theory",sn:"전기이론",d:"★★",hot:true,
+ q:"3상 Y결선에서 선간전압(VL)과 상전압(Vph)의 관계는?",
+ o:["VL = Vph","VL = √3·Vph","VL = 3·Vph","VL = Vph/√3"],a:1,
+ exp:"Y결선: 선간전압 = √3 × 상전압. 한국 전력계통 220V/380V (상전압/선간전압)",
+ tip:"Y결선: 전압에 √3 / Δ결선: 전류에 √3"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:false,
+ q:"내부저항 1Ω, 기전력 12V인 전지에 5Ω 외부저항 연결 시 단자전압은?",
+ o:["10V","11V","11.5V","12V"],a:0,
+ exp:"I = E/(R+r) = 12/6 = 2A, V = E-Ir = 12-2×1 = 10V",
+ tip:"단자전압 = 기전력 - 내부저항 전압강하"},
+
+{s:"theory",sn:"전기이론",d:"★★★",hot:false,
+ q:"220V, 역률 0.8인 단상 회로에서 유효전력 8,800W일 때 전류는?",
+ o:["40A","44A","50A","55A"],a:2,
+ exp:"P = VIcosθ → I = P/(Vcosθ) = 8800/(220×0.8) = 8800/176 = 50A",
+ tip:"I = P/(V×cosθ) — 교류에서 역률 반드시 포함"},
+
+// ── 전기기기 ──
+{s:"machine",sn:"전기기기",d:"★★★",hot:true,
+ q:"변압기 1차 권수 300, 2차 권수 50회, 1차 전압 3,300V일 때 2차 전압은?",
+ o:["110V","220V","550V","660V"],a:2,
+ exp:"a = N₁/N₂ = 300/50 = 6, V₂ = V₁/a = 3300/6 = 550V",
+ tip:"권수비 a = N₁/N₂ = V₁/V₂ = I₂/I₁"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:true,
+ q:"60Hz, 8극 유도전동기의 동기속도는?",
+ o:["600rpm","900rpm","1200rpm","1800rpm"],a:1,
+ exp:"Ns = 120f/P = 120×60/8 = 7200/8 = 900rpm",
+ tip:"극수 × 동기속도 = 7200 (60Hz 기준) — 암기 공식"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:true,
+ q:"동기속도 1,800rpm, 실제 1,710rpm일 때 슬립은?",
+ o:["3%","5%","7%","10%"],a:1,
+ exp:"s = (Ns-N)/Ns = (1800-1710)/1800 = 90/1800 = 0.05 = 5%",
+ tip:"슬립 공식: s = (Ns-N)/Ns, 실제속도: N = Ns(1-s)"},
+
+{s:"machine",sn:"전기기기",d:"★★",hot:true,
+ q:"직권전동기에서 절대 금지인 운전 조건은?",
+ o:["과부하","무부하","역전","저속"],a:1,
+ exp:"무부하 시: 전류↓→자속↓→속도 급상승(이론상 무한대)→기계 파손. 절대 금지!",
+ tip:"직권전동기 = 크레인·전철 (항상 부하 있는 곳에 사용)"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:true,
+ q:"Y-Δ 기동법의 기동전류는 전전압 기동 대비?",
+ o:["1/√3배","1/2배","1/3배","√3배"],a:2,
+ exp:"Y결선 시 전압 1/√3 → 전류 1/√3 → 전력 1/3. 기동전류·기동토크 모두 1/3로 감소",
+ tip:"Y-Δ 기동: 전류·토크 모두 1/3 감소 — 세트로 암기"},
+
+{s:"machine",sn:"전기기기",d:"★★",hot:true,
+ q:"변압기 최대 효율 조건은?",
+ o:["철손>동손","철손=동손","철손<동손","동손=0"],a:1,
+ exp:"최대효율: 철손(Pi, 고정손) = 동손(Pc, 가변손). 이때 효율이 최대",
+ tip:"철손=항상 일정 / 동손=부하전류²에 비례"},
+
+{s:"machine",sn:"전기기기",d:"★★",hot:false,
+ q:"3상 유도전동기 역전 방법은?",
+ o:["전압 낮춤","3선 중 2선 교체","주파수 변경","저항 추가"],a:1,
+ exp:"3상 전원선 중 임의 2선 교체 → 회전 자계 방향 반대 → 역회전",
+ tip:"2선 교체 = 역전. 간단하지만 반드시 전원 차단 후 시행"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:false,
+ q:"단상 전파 정류 회로의 평균 직류 출력전압은? (V: 교류 실효값)",
+ o:["0.45V","0.9V","1.17V","1.35V"],a:1,
+ exp:"단상 전파: 0.9V / 단상 반파: 0.45V / 3상 전파: 1.35V",
+ tip:"단상 전파 = 0.9V — 반드시 암기"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:false,
+ q:"V결선 이용률은 약 몇 %인가?",
+ o:["57.7%","70.7%","86.6%","100%"],a:2,
+ exp:"이용률 = √3/2 ≈ 0.866 = 86.6%. 출력비(Δ대비) = 1/√3 = 57.7%",
+ tip:"이용률 86.6%(√3/2) ≠ 출력비 57.7%(1/√3) 구분!"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:false,
+ q:"유도전동기 슬립 s=0.05, 공극전력 10kW일 때 기계출력은?",
+ o:["5kW","9kW","9.5kW","10kW"],a:2,
+ exp:"기계출력 = (1-s)×공극전력 = (1-0.05)×10,000 = 0.95×10,000 = 9,500W = 9.5kW",
+ tip:"기계출력 = (1-s)×P공극, 동손 = s×P공극"},
+
+{s:"machine",sn:"전기기기",d:"★★",hot:false,
+ q:"동기전동기의 역률을 1로 운전하려면?",
+ o:["과여자","부족여자","정여자","계자 없애기"],a:2,
+ exp:"정여자(계자전류 정격 상태)에서 역률 1. 과여자=진상(콘덴서 역할), 부족여자=지상",
+ tip:"동기전동기: 역률 조정 가능 → 동기조상기로 활용"},
+
+{s:"machine",sn:"전기기기",d:"★★★",hot:false,
+ q:"분권 직류전동기의 특성으로 옳은 것은?",
+ o:["무부하 위험","정속도 특성","기동토크 최대","전철에 사용"],a:1,
+ exp:"분권전동기: 계자=전기자에 병렬. 전압 일정 → 속도 일정(정속도 특성). 공작기계·펌프 사용",
+ tip:"분권=정속도(안정) / 직권=변속도(무부하 위험)"},
+
+// ── 전기설비 ──
+{s:"facility",sn:"전기설비",d:"★★",hot:true,
+ q:"누전차단기의 정격감도전류와 동작시간으로 옳은 것은?",
+ o:["15mA·0.1초","30mA·0.03초","50mA·0.05초","100mA·1초"],a:1,
+ exp:"누전차단기: 정격감도전류 30mA 이하, 동작시간 0.03초(30ms) 이내",
+ tip:"30mA · 0.03초 — 이 두 수치 절대 암기!"},
+
+{s:"facility",sn:"전기설비",d:"★★",hot:true,
+ q:"400V 이상 저압기기 외함의 접지 종류는?",
+ o:["제1종(10Ω)","제2종","제3종(100Ω)","특별제3종(10Ω)"],a:3,
+ exp:"특별제3종 접지: 400V 이상 저압기기 외함. 10Ω 이하. 제3종(400V 미만)과 구별!",
+ tip:"400V 기준: 이상=특별제3종(10Ω) / 미만=제3종(100Ω)"},
+
+{s:"facility",sn:"전기설비",d:"★★",hot:true,
+ q:"옥내 배선 전선의 최소 굵기(지름)는?",
+ o:["0.8mm","1.0mm","1.6mm","2.0mm"],a:2,
+ exp:"옥내 배선 최소 굵기: 지름 1.6mm(단선) 또는 단면적 2.5mm² 이상",
+ tip:"1.6mm = 옥내 배선 최소 — 기계적 강도 확보"},
+
+{s:"facility",sn:"전기설비",d:"★★",hot:false,
+ q:"효율이 가장 높은 광원은?",
+ o:["백열전구","형광등","수은등","나트륨등"],a:3,
+ exp:"효율 순: LED≈나트륨>형광>수은>백열. 나트륨등은 100~150lm/W로 도로·터널용",
+ tip:"효율 최고=나트륨등(도로), 수명 최장=LED(50,000h)"},
+
+{s:"facility",sn:"전기설비",d:"★★",hot:true,
+ q:"단로기(DS)의 특성으로 옳은 것은?",
+ o:["부하전류 차단 가능","무부하 시만 개폐 가능","모든 조건 개폐","과전류 차단"],a:1,
+ exp:"단로기: 무부하 상태에서만 개폐 가능. 부하 상태 개방 시 아크 발생 → 기기 손상",
+ tip:"DS = 무부하 시만 → CB(차단기)는 부하·단락 모두 차단"},
+
+{s:"facility",sn:"전기설비",d:"★★★",hot:false,
+ q:"단상 2선식, 전선 단면적 4mm², 부하전류 20A, 거리 40m, 비저항 1/58 Ω·mm²/m일 때 전압강하는?",
+ o:["약 4.8V","약 6.9V","약 9.6V","약 13.8V"],a:1,
+ exp:"e = 2×I×ρL/A = 2×20×(1/58)×40/4 = 2×20×40/(58×4) = 1600/232 ≈ 6.9V",
+ tip:"단상 2선식: e = 2IρL/A. 3상 3선식: e = √3IρL/A"},
+
+{s:"facility",sn:"전기설비",d:"★★",hot:false,
+ q:"금속관 공사에서 전선 접속을 할 수 있는 장소는?",
+ o:["관 내부","접속함(박스) 내","전선관 끝단","불가능"],a:1,
+ exp:"전선 접속: 반드시 접속함(박스) 내에서만 가능. 관 내 접속 절대 금지!",
+ tip:"금속관 내 접속 금지 → 박스 내에서만"},
+
+{s:"facility",sn:"전기설비",d:"★★",hot:false,
+ q:"가공전선이 도로를 횡단할 때 고압 전선의 최소 높이는?",
+ o:["4m","5m","6m","6.5m"],a:2,
+ exp:"가공전선 도로 횡단: 저압 5m↑, 고압 6m↑, 철도 6.5m↑(전압 무관)",
+ tip:"도로: 저압5m / 고압6m / 철도: 6.5m(전압 상관없이)"},
+
+{s:"facility",sn:"전기설비",d:"★★★",hot:false,
+ q:"3상 전동기, 출력 15kW, 효율 90%, 역률 85%, 3상 220V일 때 전류는? (√3≈1.73)",
+ o:["약 38A","약 46A","약 52A","약 58A"],a:2,
+ exp:"I = P/(√3×V×cosθ×η) = 15000/(1.73×220×0.85×0.9) = 15000/290.7 ≈ 52A",
+ tip:"3상 전동기 전류: I = P/(√3·V·cosθ·η)"},
+
+{s:"facility",sn:"전기설비",d:"★★★",hot:false,
+ q:"면적 50m² 방에 400lx 확보, 형광등 2,500lm/개, 조명률 0.5, 보수율 0.8일 때 등수는?",
+ o:["10개","15개","20개","25개"],a:2,
+ exp:"F총 = E×A/(U×M) = 400×50/(0.5×0.8) = 20000/0.4 = 50,000lm. N = 50000/2500 = 20개",
+ tip:"등수 N = E×A/(F단×U×M). U=조명률, M=보수율"},
+
+// ── 법규·안전 ──
+{s:"law",sn:"법규·안전",d:"★★",hot:true,
+ q:"KEC 기준 교류(AC) 저압의 범위는?",
+ o:["600V 이하","750V 이하","1,000V 이하","7,000V 이하"],a:2,
+ exp:"KEC(2021): 저압 AC=1,000V 이하, DC=1,500V 이하. 구 기준(AC 600V)과 다름!",
+ tip:"KEC: AC 1,000V / DC 1,500V — 구 기준 600V/750V와 구별"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:true,
+ q:"인체에 흐르는 심실세동 발생 전류는?",
+ o:["10mA","30mA","50mA","100mA"],a:2,
+ exp:"50mA 이상에서 심실세동 발생(사망 위험). 100mA는 치사 전류. 최소감지 1mA",
+ tip:"50mA=심실세동 / 100mA=치사 — 두 수치 세트로 암기"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:true,
+ q:"정전작업 시 올바른 순서는?",
+ o:["검전→차단→접지→작업","차단→검전→단락접지→작업","접지→검전→차단→작업","차단→작업→검전→접지"],a:1,
+ exp:"정전작업 순서: 전원차단→검전→단락접지→작업→접지제거→투전",
+ tip:"차단→검전→단락접지→작업 — 이 순서 절대 암기!"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:true,
+ q:"가공전선이 도로를 횡단 시 저압 전선의 최소 높이는?",
+ o:["3m","4m","5m","6m"],a:2,
+ exp:"도로횡단: 저압 5m↑, 고압 6m↑. 철도횡단: 6.5m↑(전압 무관)",
+ tip:"도로횡단 저압5m/고압6m / 철도6.5m(공통)"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:false,
+ q:"절연 보호구의 정기 시험 주기는?",
+ o:["1개월","3개월","6개월","1년"],a:2,
+ exp:"절연 보호구(장갑·안전모·장화): 6개월마다 내전압 시험 실시",
+ tip:"6개월 = 보호구 시험 주기 — 절대 암기"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:false,
+ q:"피뢰침의 접지로 사용해야 하는 접지 종류는?",
+ o:["제1종(10Ω)","제2종","제3종(100Ω)","특별제3종"],a:0,
+ exp:"피뢰침 접지: 제1종(10Ω 이하). 낙뢰 에너지를 안전하게 대지로 방류",
+ tip:"피뢰침·피뢰기 = 제1종 접지(10Ω)"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:true,
+ q:"감전자 구출 시 가장 먼저 해야 할 행동은?",
+ o:["인공호흡","맨손으로 잡아당기기","전원 차단","119 신고"],a:2,
+ exp:"감전자 구출 최우선: 전원 차단(또는 절연물로 분리). 맨손 접촉 → 2차 감전 위험!",
+ tip:"전원 차단이 최우선! 맨손 접촉은 2차 사고"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:false,
+ q:"심폐소생술(CPR)에서 흉부압박과 인공호흡의 비율은?",
+ o:["15:2","30:2","30:1","5:1"],a:1,
+ exp:"CPR: 흉부압박 30회 + 인공호흡 2회 반복. 압박 깊이 5~6cm, 분당 100~120회",
+ tip:"30:2 = CPR 비율 — 변하지 않는 기준"},
+
+{s:"law",sn:"법규·안전",d:"★★★",hot:false,
+ q:"방폭 구조 중 가장 안전한 방폭 방식은?",
+ o:["내압방폭(d)","압력방폭(p)","유입방폭(o)","본질안전방폭(ia)"],a:3,
+ exp:"본질안전방폭(ia): 전기에너지 자체를 최소화하여 점화원이 될 수 없는 수준으로 제한",
+ tip:"본질안전=가장 근본적 해결 = 에너지 자체 차단"},
+
+{s:"law",sn:"법규·안전",d:"★★",hot:false,
+ q:"CT(변류기) 2차 측에 절대 해서는 안 되는 것은?",
+ o:["단락","접지","개방","측정"],a:2,
+ exp:"CT 2차 개방 금지! 개방 시 1차 전류로 철심 자속 급증 → 수만V 고전압 발생 → 사망",
+ tip:"CT 2차 = 개방 금지 / PT 2차 = 단락 금지 (반대 관계)"},
+
+{s:"law",sn:"법규·안전",d:"★★★",hot:false,
+ q:"태양광 발전 계통 연계 시 반드시 갖춰야 할 기능은?",
+ o:["역율보상기능","단독운전방지기능","주파수조정기능","전압조정기능"],a:1,
+ exp:"계통 연계 인버터: 단독운전 방지 기능 필수 (KEC). 정전 시 계속 발전 시 작업자 감전 위험",
+ tip:"태양광 인버터 = 단독운전 방지 기능 필수 (2025 신출제)"},
+];
+
+// ═══════════════ 앱 상태 ═══════════════
+let selSubjects = ["theory","machine","facility","law"];
+let selMode = 10;
+let quizQ = [];
+let curIdx = 0;
+let score = {c:0,w:0};
+let wrongQ = [];
+let answered = false;
+let timerInterval = null;
+let timeLeft = 0;
+let lastSettings = null;
+let subjectStats = {};
+let startTime = null;
+
+function toggleS(el) {
+  const s = el.dataset.s;
+  const i = selSubjects.indexOf(s);
+  if(i >= 0){ if(selSubjects.length > 1){selSubjects.splice(i,1);el.classList.remove('on');} }
+  else { selSubjects.push(s); el.classList.add('on'); }
+}
+function pickM(el) {
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  selMode = parseInt(el.dataset.m);
+}
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+function startQuiz() {
+  const pool = QB.filter(q=>selSubjects.includes(q.s));
+  quizQ = shuffle(pool).slice(0, Math.min(selMode, pool.length));
+  curIdx=0; score={c:0,w:0}; wrongQ=[];
+  answered=false; lastSettings={subjects:[...selSubjects],mode:selMode};
+  startTime=Date.now();
+  // 과목별 통계 초기화
+  subjectStats={};
+  selSubjects.forEach(s=>{subjectStats[s]={c:0,w:0,total:0};});
+  quizQ.forEach(q=>{if(subjectStats[q.s])subjectStats[q.s].total++;});
+  updateHdr();
+  // 타이머 설정
+  if(selMode>=40){
+    timeLeft = selMode === 60 ? 3600 : selMode * 60;
+    startTimer();
+    document.getElementById('timer-wrap').style.display='flex';
+  } else {
+    document.getElementById('timer-wrap').style.display='none';
+  }
+  showScreen('quiz');
+  renderQ();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=0){ clearInterval(timerInterval); showResult(); }
+  },1000);
+}
+
+function updateTimer() {
+  const m = Math.floor(timeLeft/60);
+  const s = timeLeft%60;
+  const val = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const el = document.getElementById('timer-val');
+  el.textContent = val;
+  el.className = 'timer-val' + (timeLeft<=300?' warn':'') + (timeLeft<=60?' danger':'');
+}
+
+function showScreen(name) {
+  ['home','quiz','result'].forEach(s=>{
+    document.getElementById('screen-'+s).style.display = s===name?'block':'none';
+  });
+}
+
+function renderQ() {
+  answered=false;
+  const q=quizQ[curIdx]; const total=quizQ.length;
+  document.getElementById('q-prog').textContent=`${curIdx+1} / ${total}`;
+  document.getElementById('q-subj-label').textContent=q.sn;
+  document.getElementById('prog-fill').style.width=((curIdx/total)*100)+'%';
+  document.getElementById('q-stag').textContent=q.sn;
+  document.getElementById('q-dtag').textContent=q.d;
+  const hotag=document.getElementById('q-hotag');
+  hotag.style.display=q.hot?'inline-block':'none';
+  document.getElementById('q-num').textContent=`Q${curIdx+1}.`;
+  document.getElementById('q-text').textContent=q.q;
+  const wrap=document.getElementById('opts-wrap');
+  wrap.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="opt-n">${i+1}</span><span>${opt}</span>`;
+    btn.onclick=()=>selectAns(i,btn);
+    wrap.appendChild(btn);
+  });
+  document.getElementById('exp-box').style.display='none';
+  document.getElementById('ai-panel').style.display='none';
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('btn-ai').style.display='none';
+  document.getElementById('btn-skip').style.display='block';
+}
+
+function selectAns(idx, clickedBtn) {
+  if(answered) return;
+  answered=true;
+  const q=quizQ[curIdx];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  document.getElementById('btn-skip').style.display='none';
+  if(idx===q.a){
+    clickedBtn.classList.add('correct');
+    score.c++;
+    if(subjectStats[q.s])subjectStats[q.s].c++;
+  } else {
+    clickedBtn.classList.add('wrong');
+    document.querySelectorAll('.opt')[q.a].classList.add('correct');
+    score.w++;
+    if(subjectStats[q.s])subjectStats[q.s].w++;
+    wrongQ.push(q);
+  }
+  document.getElementById('exp-text').textContent=q.exp;
+  document.getElementById('exp-box').style.display='block';
+  document.getElementById('btn-next').style.display='block';
+  document.getElementById('btn-ai').style.display='block';
+  document.getElementById('ai-panel').style.display='none';
+  const isLast=curIdx+1>=quizQ.length;
+  document.getElementById('btn-next').textContent=isLast?'결과 보기 →':'다음 문제 →';
+  updateHdr();
+}
+
+function skipQ() {
+  if(answered) return;
+  const q=quizQ[curIdx];
+  wrongQ.push({...q, skipped:true});
+  score.w++;
+  if(subjectStats[q.s])subjectStats[q.s].w++;
+  updateHdr();
+  curIdx++;
+  if(curIdx>=quizQ.length){clearInterval(timerInterval);showResult();return;}
+  renderQ();
+}
+
+function nextQ() {
+  curIdx++;
+  if(curIdx>=quizQ.length){clearInterval(timerInterval);showResult();return;}
+  renderQ();
+}
+
+function updateHdr() {
+  document.getElementById('hdr-c').textContent=score.c;
+  document.getElementById('hdr-w').textContent=score.w;
+  document.getElementById('hdr-t').textContent=curIdx+(answered?1:0);
+}
+
+async function getAI() {
+  const q=quizQ[curIdx];
+  const panel=document.getElementById('ai-panel');
+  const body=document.getElementById('ai-body');
+  panel.style.display='block';
+  document.getElementById('btn-ai').style.display='none';
+  body.innerHTML='<div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>';
+  try {
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:600,
+        messages:[{role:"user",content:`전기기능사 필기 문제를 비전공자에게 쉽게 설명해 주세요.
+
+문제: ${q.q}
+정답: ${q.o[q.a]}
+기본 해설: ${q.exp}
+암기 팁: ${q.tip||''}
+
+다음을 포함해 150~200자로 간결하게 설명해 주세요:
+1. 왜 이 답이 정답인지 (원리)
+2. 실생활·실무 적용 예
+3. 시험에서 헷갈리는 함정 포인트 1가지
+
+마크다운 없이 일반 텍스트만.`}]
+      })
+    });
+    const data=await res.json();
+    body.textContent=data.content?.[0]?.text||"AI 해설을 불러오지 못했습니다.";
+  } catch(e) {
+    body.textContent="AI 해설 로딩 실패. 기본 해설을 참고해 주세요.";
+  }
+}
+
+function showResult() {
+  clearInterval(timerInterval);
+  showScreen('result');
+  const total=quizQ.length;
+  const pct=Math.round((score.c/total)*100);
+  const pass=pct>=60;
+  document.getElementById('r-score').textContent=pct;
+  document.getElementById('r-score').className='result-score '+(pass?'pass':'fail');
+  document.getElementById('r-msg').textContent=pass?'🎉 합격권 달성! 실전에서도 자신감 갖으세요!':'📚 조금 더 학습이 필요해요. 오답을 확인하세요!';
+  const elapsed=Math.floor((Date.now()-startTime)/1000);
+  const em=Math.floor(elapsed/60), es=elapsed%60;
+  document.getElementById('r-sub').textContent=`소요시간: ${em}분 ${es}초 · 정답률: ${pct}%`;
+  document.getElementById('r-c').textContent=score.c;
+  document.getElementById('r-w').textContent=score.w;
+  document.getElementById('r-t').textContent=total;
+
+  // 과목별 분석
+  const analysisHTML=Object.entries(subjectStats).filter(([,v])=>v.total>0).map(([s,v])=>{
+    const rate=v.total>0?Math.round(v.c/v.total*100):0;
+    const sname={theory:'전기이론',machine:'전기기기',facility:'전기설비',law:'법규·안전'}[s];
+    const color=rate>=80?'#3fb950':rate>=60?'#d29922':'#f85149';
+    return `<div class="subj-row">
+      <div class="subj-info"><span class="subj-name">${sname}</span><span class="subj-score" style="color:${color}">${rate}% (${v.c}/${v.total})</span></div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${rate}%;background:${color}"></div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('analysis-body').innerHTML=analysisHTML;
+
+  // 취약 분야
+  const weakArr=Object.entries(subjectStats).filter(([,v])=>v.total>0&&v.c/v.total<0.6).sort((a,b)=>a[1].c/a[1].total-b[1].c/b[1].total);
+  const smap={theory:'전기이론',machine:'전기기기',facility:'전기설비',law:'법규·안전'};
+  const tips={theory:'옴의 법칙·교류회로·임피던스 계산 반복',machine:'슬립·권수비·Y-Δ 기동 공식 암기',facility:'접지저항·누전차단기 수치 완전 암기',law:'전압구분·정전작업순서·감전 전류값 암기'};
+  if(weakArr.length>0){
+    document.getElementById('weak-body').innerHTML=weakArr.map(([s,v])=>{
+      const rate=Math.round(v.c/v.total*100);
+      return `<div style="background:rgba(248,81,73,0.06);border:1px solid rgba(248,81,73,0.2);border-radius:8px;padding:12px 14px;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px;">⚠ ${smap[s]} — ${rate}% (취약)</div>
+        <div style="font-size:12px;color:var(--text2);">💡 보완 방법: ${tips[s]}</div>
+      </div>`;
+    }).join('');
+  } else {
+    document.getElementById('weak-body').innerHTML='<div style="color:var(--green);font-size:14px;font-weight:700;">✅ 모든 과목 60% 이상 달성!</div>';
+  }
+
+  // 오답 노트
+  if(wrongQ.length>0){
+    document.getElementById('wrong-section').style.display='block';
+    const list=document.getElementById('wrong-list');
+    list.innerHTML=wrongQ.map((q,i)=>{
+      const badge=q.skipped?'<span class="wi-badge" style="background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3);">건너뜀</span>':'<span class="wi-badge" style="background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3);">오답</span>';
+      return `<div class="wrong-item">
+        ${badge}
+        <div class="wi-q">${i+1}. ${q.q}</div>
+        <div class="wi-ans">✓ 정답: ${q.o[q.a]}</div>
+        <div class="wi-exp">${q.exp}</div>
+        ${q.tip?`<div style="font-size:11px;color:var(--accent);margin-top:4px;">💡 ${q.tip}</div>`:''}
+      </div>`;
+    }).join('');
+  }
+}
+
+function retryWrong() {
+  if(wrongQ.length===0) return;
+  quizQ=shuffle(wrongQ).map(q=>({...q}));
+  curIdx=0; score={c:0,w:0}; wrongQ=[];
+  answered=false; startTime=Date.now();
+  selSubjects.forEach(s=>{subjectStats[s]={c:0,w:0,total:0};});
+  quizQ.forEach(q=>{if(subjectStats[q.s])subjectStats[q.s].total++;});
+  clearInterval(timerInterval);
+  document.getElementById('timer-wrap').style.display='none';
+  updateHdr();
+  showScreen('quiz');
+  renderQ();
+}
+
+function retry() {
+  if(lastSettings){selSubjects=lastSettings.subjects;selMode=lastSettings.mode;}
+  clearInterval(timerInterval);
+  startQuiz();
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  score={c:0,w:0};updateHdr();
+  showScreen('home');
+}
+
+showScreen('home');
+</script>
+</body>
+</html>

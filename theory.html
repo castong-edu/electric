@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기기능사 | 전기이론 심화 완전정복</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a0f;--s1:#0d1117;--s2:#161b22;--s3:#1c2128;--border:#30363d;
+  --accent:#58a6ff;--green:#3fb950;--yellow:#d29922;--orange:#db6d28;--red:#f85149;--purple:#bc8cff;
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;
+  --font:'Noto Sans KR',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;}
+
+/* 히어로 */
+.hero{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 48px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(88,166,255,0.18),transparent);}
+.hero-tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);background:rgba(88,166,255,0.1);border:1px solid rgba(88,166,255,0.3);padding:4px 14px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:clamp(26px,5vw,48px);font-weight:900;line-height:1.15;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero-sub{color:var(--text2);font-size:14px;margin-top:10px;}
+.hero-stats{display:flex;gap:20px;margin-top:24px;flex-wrap:wrap;justify-content:center;}
+.hstat{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:13px;color:var(--text2);}
+.hstat b{color:var(--text);font-weight:700;}
+
+/* 네비 */
+nav{background:rgba(7,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:0 20px;}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;gap:2px;height:48px;align-items:center;overflow-x:auto;}
+.ntab{font-size:12px;font-weight:500;color:var(--text2);padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;border:none;background:none;font-family:var(--font);}
+.ntab:hover,.ntab.on{background:var(--s2);color:var(--text);}
+.ntab.on{color:var(--accent);}
+
+/* 컨테이너 */
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px;}
+
+/* 섹션 제목 */
+.sec{margin-top:52px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.sec-num{font-family:var(--mono);font-size:11px;background:var(--accent);color:#000;padding:2px 8px;border-radius:4px;font-weight:700;}
+.sec-title{font-size:20px;font-weight:700;}
+
+/* 이론 카드 */
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:20px;}
+.tc{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.tc-title{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.tc-title::before{content:'◆';font-size:8px;color:var(--accent);}
+
+/* 공식 */
+.formula{background:#0a0e15;border:1px solid rgba(88,166,255,0.25);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:10px 0;}
+.f-label{font-size:10px;color:var(--accent);font-family:var(--mono);letter-spacing:1px;margin-bottom:5px;}
+.f-eq{font-family:var(--mono);font-size:17px;color:#fff;font-weight:600;}
+.f-note{font-size:12px;color:var(--text2);margin-top:5px;}
+
+/* 계산 예제 */
+.example{background:#0a1a0a;border:1px solid rgba(63,185,80,0.25);border-left:3px solid var(--green);border-radius:6px;padding:14px 18px;margin:12px 0;}
+.ex-label{font-size:10px;color:var(--green);font-family:var(--mono);letter-spacing:1px;margin-bottom:8px;font-weight:700;}
+.ex-q{font-size:14px;color:var(--text);font-weight:500;margin-bottom:10px;}
+.ex-steps{display:flex;flex-direction:column;gap:5px;}
+.ex-step{font-size:13px;color:var(--text2);padding-left:14px;position:relative;}
+.ex-step::before{content:'→';position:absolute;left:0;color:var(--green);}
+.ex-ans{font-family:var(--mono);font-size:15px;color:var(--green);font-weight:700;margin-top:8px;padding:6px 10px;background:rgba(63,185,80,0.08);border-radius:4px;}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+th{background:var(--s3);color:var(--text2);font-weight:600;padding:9px 12px;text-align:left;border:1px solid var(--border);}
+td{padding:9px 12px;border:1px solid var(--border);color:var(--text);}
+tr:hover td{background:rgba(88,166,255,0.04);}
+
+/* 암기 팁 */
+.tip{background:rgba(188,140,255,0.06);border:1px solid rgba(188,140,255,0.2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);margin:10px 0;}
+.tip strong{color:var(--purple);}
+
+/* 주의 */
+.warn{background:rgba(248,81,73,0.06);border:1px solid rgba(248,81,73,0.2);border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0;}
+.warn strong{color:var(--red);}
+
+/* 빈출 배지 */
+.hot{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.med{background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+
+ul{padding-left:0;list-style:none;}
+ul li{padding:3px 0 3px 16px;position:relative;font-size:13px;color:var(--text);}
+ul li::before{content:'·';position:absolute;left:4px;color:var(--accent);}
+hr.div{border:none;border-top:1px solid var(--border);margin:36px 0;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-tag">ELECTRIC THEORY · DEEP STUDY</div>
+  <h1>전기이론 <em>심화 완전정복</em></h1>
+  <div class="hero-sub">계산 문제 단계별 풀이 · 핵심 개념 완전 정리 · 2025년 출제 경향 반영</div>
+  <div class="hero-stats">
+    <div class="hstat"><b>8</b> 대단원</div>
+    <div class="hstat"><b>50+</b> 계산 예제</div>
+    <div class="hstat"><b>30%</b> 출제 비율</div>
+    <div class="hstat"><b>KEC</b> 최신 반영</div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <button class="ntab on" onclick="scrollTo('ch1')">① 전하·전류·저항</button>
+    <button class="ntab" onclick="scrollTo('ch2')">② 옴의 법칙</button>
+    <button class="ntab" onclick="scrollTo('ch3')">③ 직·병렬 회로</button>
+    <button class="ntab" onclick="scrollTo('ch4')">④ 전력·전력량</button>
+    <button class="ntab" onclick="scrollTo('ch5')">⑤ 자기·전자기</button>
+    <button class="ntab" onclick="scrollTo('ch6')">⑥ 교류회로</button>
+    <button class="ntab" onclick="scrollTo('ch7')">⑦ 콘덴서</button>
+    <button class="ntab" onclick="scrollTo('ch8')">⑧ 키르히호프</button>
+    <button class="ntab" onclick="scrollTo('ch9')">⑨ 3상 교류</button>
+    <button class="ntab" onclick="scrollTo('summary')">📌 총정리</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ===== CH1 ===== -->
+<div class="sec" id="ch1">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">전하·전류·전압·저항의 기본</span><span class="hot">빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">기본 물리량 정의</div>
+      <table>
+        <tr><th>기호</th><th>명칭</th><th>단위</th><th>정의</th></tr>
+        <tr><td>Q</td><td>전하량</td><td>C</td><td>전기의 양. 전자 1개 = 1.6×10⁻¹⁹C</td></tr>
+        <tr><td>I</td><td>전류</td><td>A</td><td>I = Q/t (1초당 흐른 전하량)</td></tr>
+        <tr><td>V</td><td>전압</td><td>V</td><td>전위차. 전류를 흐르게 하는 기전력</td></tr>
+        <tr><td>R</td><td>저항</td><td>Ω</td><td>전류 방해. R = ρL/A</td></tr>
+        <tr><td>G</td><td>컨덕턴스</td><td>S(지멘스)</td><td>G = 1/R (저항의 역수)</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">저항의 성질과 온도 특성</div>
+      <div class="formula">
+        <div class="f-label">저항 공식</div>
+        <div class="f-eq">R = ρ × L / A [Ω]</div>
+        <div class="f-note">ρ=비저항(Ω·m), L=길이(m), A=단면적(m²)</div>
+      </div>
+      <ul>
+        <li>길이 2배 → 저항 2배 (비례)</li>
+        <li>단면적 2배 → 저항 1/2 (반비례)</li>
+        <li><strong>도체</strong>: 온도↑ → 저항↑ (양의 온도계수 α)</li>
+        <li><strong>반도체·절연체</strong>: 온도↑ → 저항↓ (음의 온도계수)</li>
+        <li>온도 보정: Rt = R₀(1 + αt)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">온도에 따른 저항</div>
+        <div class="f-eq">Rt = R₀(1 + αΔt)</div>
+        <div class="f-note">α: 온도계수, Δt: 온도 변화량</div>
+      </div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 1 — 전선 저항 계산</div>
+    <div class="ex-q">단면적 2mm², 길이 500m, 비저항 1.7×10⁻⁸Ω·m인 구리선의 저항은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">단면적 단위 변환: 2mm² = 2×10⁻⁶m²</div>
+      <div class="ex-step">R = ρL/A = (1.7×10⁻⁸ × 500) / (2×10⁻⁶)</div>
+      <div class="ex-step">= 8.5×10⁻⁶ / 2×10⁻⁶ = 4.25Ω</div>
+    </div>
+    <div class="ex-ans">정답: 4.25Ω</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 2 — 전류 계산</div>
+    <div class="ex-q">10C의 전하가 2초 동안 흘렀을 때 전류는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">I = Q/t = 10C / 2s</div>
+    </div>
+    <div class="ex-ans">정답: 5A</div>
+  </div>
+</div>
+
+<!-- ===== CH2 ===== -->
+<div class="sec" id="ch2">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">옴의 법칙 완전 정복</span><span class="hot">최빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">옴의 법칙 3가지 변형</div>
+      <div class="formula">
+        <div class="f-label">전압 구하기</div>
+        <div class="f-eq">V = I × R</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전류 구하기</div>
+        <div class="f-eq">I = V / R</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">저항 구하기</div>
+        <div class="f-eq">R = V / I</div>
+      </div>
+      <div class="tip"><strong>VIR 삼각형 암기법:</strong> V를 I와 R 위에 그리면 V=IR, I=V/R, R=V/I 모두 한눈에!</div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">내부저항이 있는 전원 회로</div>
+      <div class="formula">
+        <div class="f-label">단자전압</div>
+        <div class="f-eq">V = E - I·r</div>
+        <div class="f-note">E: 기전력(V), r: 내부저항(Ω), I: 전류(A)</div>
+      </div>
+      <ul>
+        <li>전원에 부하 연결 → 내부저항으로 전압강하 발생</li>
+        <li>단자전압 V < 기전력 E (방전 시)</li>
+        <li>충전 시: V = E + I·r (단자전압 > 기전력)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">전류 (내부저항 포함)</div>
+        <div class="f-eq">I = E / (R + r)</div>
+        <div class="f-note">R: 외부저항, r: 내부저항</div>
+      </div>
+    </div>
+  </div>
+  <!-- 계산 예제들 -->
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 3 — 내부저항 회로</div>
+    <div class="ex-q">기전력 12V, 내부저항 0.5Ω인 전지에 11.5Ω의 외부저항 연결 시 전류와 단자전압은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">전류: I = E/(R+r) = 12/(11.5+0.5) = 12/12 = 1A</div>
+      <div class="ex-step">단자전압: V = E - I·r = 12 - 1×0.5 = 11.5V</div>
+      <div class="ex-step">검산: V = I×R = 1×11.5 = 11.5V ✓</div>
+    </div>
+    <div class="ex-ans">전류 = 1A, 단자전압 = 11.5V</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 4 — 전압 계산</div>
+    <div class="ex-q">저항 15Ω에 3A의 전류가 흐를 때 전압은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">V = I×R = 3×15 = 45V</div>
+    </div>
+    <div class="ex-ans">정답: 45V</div>
+  </div>
+</div>
+
+<!-- ===== CH3 ===== -->
+<div class="sec" id="ch3">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">직렬·병렬·혼합 회로</span><span class="hot">최빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">직렬 회로 핵심</div>
+      <div class="formula">
+        <div class="f-label">합성저항</div>
+        <div class="f-eq">R합 = R₁ + R₂ + R₃</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전압 분배 법칙</div>
+        <div class="f-eq">V₁ = V × R₁/(R₁+R₂)</div>
+        <div class="f-note">전압은 저항에 비례하여 분배</div>
+      </div>
+      <ul>
+        <li>전류: 모든 저항에 동일 (I 일정)</li>
+        <li>전압: 저항 크기에 비례하여 분배</li>
+        <li>합성저항: 항상 가장 큰 저항보다 큼</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">병렬 회로 핵심</div>
+      <div class="formula">
+        <div class="f-label">합성저항 (2개)</div>
+        <div class="f-eq">R = R₁R₂/(R₁+R₂)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">합성저항 (일반)</div>
+        <div class="f-eq">1/R = 1/R₁ + 1/R₂ + 1/R₃</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전류 분배 법칙</div>
+        <div class="f-eq">I₁ = I × R₂/(R₁+R₂)</div>
+        <div class="f-note">전류는 저항에 반비례하여 분배 (주의!)</div>
+      </div>
+      <ul>
+        <li>전압: 모든 저항에 동일 (V 일정)</li>
+        <li>전류: 저항 크기에 반비례하여 분배</li>
+        <li>합성저항: 항상 가장 작은 저항보다 작음</li>
+      </ul>
+      <div class="warn"><strong>⚠ 전류분배 주의:</strong> 전류는 저항이 작은 쪽에 더 많이 흐름! (전압분배와 반대)</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 5 — 직렬 전압 분배</div>
+    <div class="ex-q">100V 전원에 20Ω과 30Ω이 직렬. 30Ω 양단 전압은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">전체저항: R = 20+30 = 50Ω</div>
+      <div class="ex-step">전류: I = 100/50 = 2A</div>
+      <div class="ex-step">V₃₀ = I×30 = 2×30 = 60V</div>
+      <div class="ex-step">또는 전압분배: V₃₀ = 100 × 30/(20+30) = 60V</div>
+    </div>
+    <div class="ex-ans">정답: 60V</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 6 — 병렬 전류 분배</div>
+    <div class="ex-q">6A의 전류가 흐르는 회로에서 6Ω과 3Ω이 병렬. 3Ω에 흐르는 전류는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">전류분배: I₃ = I × R₆/(R₃+R₆) = 6 × 6/(3+6) = 6×6/9 = 4A</div>
+      <div class="ex-step">확인: I₆ = 6 × 3/(3+6) = 2A → 합계 4+2=6A ✓</div>
+    </div>
+    <div class="ex-ans">정답: 4A (저항 작은 쪽에 더 많이 흐름)</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 7 — 혼합 회로</div>
+    <div class="ex-q">4Ω과 12Ω이 병렬, 이것과 6Ω이 직렬 연결. 전체 저항은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">병렬부분: (4×12)/(4+12) = 48/16 = 3Ω</div>
+      <div class="ex-step">전체: 3 + 6 = 9Ω</div>
+    </div>
+    <div class="ex-ans">정답: 9Ω</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 8 — 같은 저항 n개 병렬</div>
+    <div class="ex-q">12Ω 저항 4개를 병렬 연결하면 합성저항은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">같은 저항 n개 병렬: R합 = R/n = 12/4 = 3Ω</div>
+    </div>
+    <div class="ex-ans">정답: 3Ω</div>
+  </div>
+</div>
+
+<!-- ===== CH4 ===== -->
+<div class="sec" id="ch4">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">전력·전력량·열량</span><span class="hot">최빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">전력(P) — 9가지 공식 완전정복</div>
+      <div class="formula"><div class="f-label">기본</div><div class="f-eq">P = V × I [W]</div></div>
+      <div class="formula"><div class="f-label">전류·저항 알 때</div><div class="f-eq">P = I² × R [W]</div></div>
+      <div class="formula"><div class="f-label">전압·저항 알 때</div><div class="f-eq">P = V² / R [W]</div></div>
+      <div class="tip"><strong>암기:</strong> P=VI, P=I²R, P=V²/R — 3개 모두 자유자재로!</div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">전력량·열량</div>
+      <div class="formula">
+        <div class="f-label">전력량</div>
+        <div class="f-eq">W = P × t [Wh 또는 J]</div>
+        <div class="f-note">1Wh = 3,600J / 1kWh = 3,600,000J</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">줄의 법칙 (열량)</div>
+        <div class="f-eq">H = 0.24 × I² × R × t [cal]</div>
+        <div class="f-note">0.24 = 1J을 cal로 환산하는 상수</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">열량 (J 단위)</div>
+        <div class="f-eq">Q = I² × R × t [J]</div>
+      </div>
+      <div class="warn"><strong>⚠ 0.24를 절대 잊지 말 것!</strong> H[cal] = 0.24×I²Rt — 이 계수가 시험 포인트</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 9 — 전력 계산</div>
+    <div class="ex-q">220V 전원에 44Ω 전열기 연결 시 소비전력은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">P = V²/R = 220²/44 = 48,400/44 = 1,100W = 1.1kW</div>
+      <div class="ex-step">또는: I = V/R = 220/44 = 5A → P = VI = 220×5 = 1,100W</div>
+    </div>
+    <div class="ex-ans">정답: 1,100W (1.1kW)</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 10 — 열량 계산</div>
+    <div class="ex-q">5A 전류, 10Ω 저항, 2분 동안 발생한 열량은 몇 cal?</div>
+    <div class="ex-steps">
+      <div class="ex-step">시간 변환: 2분 = 120초</div>
+      <div class="ex-step">H = 0.24 × I² × R × t = 0.24 × 25 × 10 × 120</div>
+      <div class="ex-step">= 0.24 × 30,000 = 7,200cal = 7.2kcal</div>
+    </div>
+    <div class="ex-ans">정답: 7,200cal</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 11 — 전력량·요금 계산</div>
+    <div class="ex-q">1,000W 에어컨을 8시간 사용 시 전력량(kWh)과 전기요금은? (1kWh = 100원)</div>
+    <div class="ex-steps">
+      <div class="ex-step">전력량: W = P×t = 1,000W × 8h = 8,000Wh = 8kWh</div>
+      <div class="ex-step">전기요금: 8kWh × 100원 = 800원</div>
+    </div>
+    <div class="ex-ans">전력량 = 8kWh, 전기요금 = 800원</div>
+  </div>
+</div>
+
+<!-- ===== CH5 ===== -->
+<div class="sec" id="ch5">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">자기·전자기 유도</span><span class="med">빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">자기 기본 물리량</div>
+      <table>
+        <tr><th>기호</th><th>명칭</th><th>단위</th><th>관계식</th></tr>
+        <tr><td>Φ</td><td>자속</td><td>Wb</td><td>자력선 총량</td></tr>
+        <tr><td>B</td><td>자속밀도</td><td>T</td><td>B = Φ/A</td></tr>
+        <tr><td>H</td><td>자계세기</td><td>AT/m</td><td>H = NI/l</td></tr>
+        <tr><td>μ</td><td>투자율</td><td>H/m</td><td>B = μH</td></tr>
+        <tr><td>F</td><td>기자력</td><td>AT</td><td>F = NI</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">플레밍의 법칙 완전 정복</div>
+      <ul>
+        <li><strong>왼손 법칙 → 전동기(Motor)</strong>: 자기장 속 전류에 작용하는 힘의 방향<br>엄지=힘(F), 검지=자계(B), 중지=전류(I)</li>
+        <li><strong>오른손 법칙 → 발전기(Generator)</strong>: 도체 운동으로 유도기전력 방향<br>엄지=운동(v), 검지=자계(B), 중지=전류(I)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">전자력 (로렌츠힘)</div>
+        <div class="f-eq">F = B × I × L [N]</div>
+        <div class="f-note">B(T) × I(A) × L(m) — 직각일 때 최대</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">유도기전력 (패러데이)</div>
+        <div class="f-eq">e = B × v × L [V]</div>
+        <div class="f-note">v: 도체의 속도(m/s)</div>
+      </div>
+      <div class="tip"><strong>왼=모터(MLF), 오=발전기(GRH)</strong> — 왼손잡이는 모터를 못 돌린다(농담식 암기)</div>
+    </div>
+  </div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">전자유도 — 렌츠·패러데이 법칙</div>
+      <div class="formula">
+        <div class="f-label">유도기전력 (패러데이)</div>
+        <div class="f-eq">e = -N × ΔΦ/Δt [V]</div>
+        <div class="f-note">N: 코일 권수, ΔΦ/Δt: 자속 변화율</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">자기인덕턴스</div>
+        <div class="f-eq">e = -L × ΔI/Δt [V]</div>
+        <div class="f-note">L: 인덕턴스[H], ΔI/Δt: 전류 변화율</div>
+      </div>
+      <ul>
+        <li><strong>렌츠의 법칙</strong>: 유도기전력은 자속 변화를 방해하는 방향 (에너지 보존)</li>
+        <li>코일 권수 2배 → 유도기전력 2배</li>
+        <li>자속 변화 빠를수록 → 유도기전력 큼</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">인덕턴스·상호유도</div>
+      <div class="formula">
+        <div class="f-label">상호 인덕턴스</div>
+        <div class="f-eq">M = k√(L₁L₂) [H]</div>
+        <div class="f-note">k: 결합계수(0~1), 이상적 = 1</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">코일 직렬 합성 (가동)</div>
+        <div class="f-eq">L합 = L₁ + L₂ + 2M</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">코일 직렬 합성 (차동)</div>
+        <div class="f-eq">L합 = L₁ + L₂ - 2M</div>
+      </div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 12 — 전자력</div>
+    <div class="ex-q">자속밀도 0.5T, 길이 0.2m인 도체에 10A 흐를 때 전자력은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">F = BIL = 0.5 × 10 × 0.2 = 1N</div>
+    </div>
+    <div class="ex-ans">정답: 1N</div>
+  </div>
+</div>
+
+<!-- ===== CH6 ===== -->
+<div class="sec" id="ch6">
+  <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">교류 회로 (AC Circuit)</span><span class="hot">최빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">교류 기본값 관계</div>
+      <table>
+        <tr><th>구분</th><th>공식</th><th>비율</th></tr>
+        <tr><td>최댓값 Vm</td><td>기준</td><td>1</td></tr>
+        <tr><td>실효값 V</td><td>Vm/√2</td><td>0.707</td></tr>
+        <tr><td>평균값 Vav</td><td>2Vm/π</td><td>0.637</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">실효값 ↔ 최댓값</div>
+        <div class="f-eq">V(실효) = Vm/√2 = 0.707Vm</div>
+        <div class="f-note">220V(실효) → 최댓값 = 220×√2 ≈ 311V</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">파형률 / 파고율</div>
+        <div class="f-eq">파형률 = 실효값/평균값 = 1.11</div>
+        <div class="f-eq">파고율 = 최댓값/실효값 = √2 ≈ 1.414</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">R, L, C 각 소자 특성</div>
+      <table>
+        <tr><th>소자</th><th>리액턴스</th><th>위상</th><th>전력</th></tr>
+        <tr><td>저항 R</td><td>R[Ω]</td><td>동위상</td><td>소비</td></tr>
+        <tr><td>코일 L</td><td>XL=2πfL=ωL</td><td>전압 90° 앞</td><td>무효</td></tr>
+        <tr><td>콘덴서 C</td><td>XC=1/(2πfC)</td><td>전류 90° 앞</td><td>무효</td></tr>
+      </table>
+      <div class="tip"><strong>ELI the ICE man 암기법:</strong><br>
+      E(전압)L(코일)I(전류) → 코일에서 전압이 전류보다 앞<br>
+      I(전류)C(콘덴서)E(전압) → 콘덴서에서 전류가 전압보다 앞</div>
+    </div>
+  </div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">RLC 직렬회로 임피던스</div>
+      <div class="formula">
+        <div class="f-label">임피던스</div>
+        <div class="f-eq">Z = √[R² + (XL-XC)²] [Ω]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전류</div>
+        <div class="f-eq">I = V / Z [A]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">위상각</div>
+        <div class="f-eq">tanθ = (XL-XC) / R</div>
+      </div>
+      <ul>
+        <li>XL > XC: 유도성 (전압이 전류보다 앞)</li>
+        <li>XL < XC: 용량성 (전류가 전압보다 앞)</li>
+        <li>XL = XC: 공진 (위상차 0, 순저항)</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">교류 전력 3종류</div>
+      <div class="formula">
+        <div class="f-label">유효전력 (실제 소비)</div>
+        <div class="f-eq">P = VI·cosθ = I²R [W]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">무효전력</div>
+        <div class="f-eq">Q = VI·sinθ [Var]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">피상전력 (공급)</div>
+        <div class="f-eq">Pa = V × I [VA]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">역률</div>
+        <div class="f-eq">cosθ = P/Pa = R/Z</div>
+        <div class="f-note">역률 = 1에 가까울수록 효율적</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전력 삼각형 관계</div>
+        <div class="f-eq">Pa² = P² + Q²</div>
+      </div>
+    </div>
+  </div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">직렬 공진</div>
+      <div class="formula">
+        <div class="f-label">공진 주파수</div>
+        <div class="f-eq">fr = 1/(2π√LC) [Hz]</div>
+      </div>
+      <ul>
+        <li>XL = XC → 공진 조건</li>
+        <li>임피던스 최소 (Z=R)</li>
+        <li>전류 최대 (I=V/R)</li>
+        <li>역률 = 1</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">병렬 공진</div>
+      <div class="formula">
+        <div class="f-label">공진 주파수 (병렬)</div>
+        <div class="f-eq">fr ≈ 1/(2π√LC) [Hz]</div>
+      </div>
+      <ul>
+        <li>임피던스 최대</li>
+        <li>전류 최소</li>
+        <li>병렬공진 = 안테나 회로에 사용</li>
+      </ul>
+      <div class="warn"><strong>⚠ 직렬 vs 병렬 공진 비교:</strong><br>직렬: Z최소, I최대 / 병렬: Z최대, I최소</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 13 — RLC 임피던스</div>
+    <div class="ex-q">R=8Ω, XL=10Ω, XC=4Ω인 직렬회로의 임피던스와 역률은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">XL-XC = 10-4 = 6Ω</div>
+      <div class="ex-step">Z = √(8² + 6²) = √(64+36) = √100 = 10Ω</div>
+      <div class="ex-step">역률: cosθ = R/Z = 8/10 = 0.8 (80%)</div>
+    </div>
+    <div class="ex-ans">임피던스 = 10Ω, 역률 = 0.8</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 14 — 교류 전력</div>
+    <div class="ex-q">220V, 10A, 역률 0.8인 부하의 유효전력, 무효전력, 피상전력은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">피상전력: Pa = VI = 220×10 = 2,200VA</div>
+      <div class="ex-step">유효전력: P = Pa×cosθ = 2,200×0.8 = 1,760W</div>
+      <div class="ex-step">무효전력: Q = Pa×sinθ = 2,200×0.6 = 1,320Var (sin60°=0.6 ∵ cos⁻¹0.8≈37°, sin37°≈0.6)</div>
+    </div>
+    <div class="ex-ans">피상 2,200VA / 유효 1,760W / 무효 1,320Var</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 15 — 공진 주파수</div>
+    <div class="ex-q">L=10mH, C=10μF인 RLC 직렬회로의 공진주파수는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">L = 10×10⁻³H, C = 10×10⁻⁶F</div>
+      <div class="ex-step">fr = 1/(2π√LC) = 1/(2π×√(10⁻²×10⁻⁵))</div>
+      <div class="ex-step">= 1/(2π×√10⁻⁷) = 1/(2π×3.16×10⁻⁴) ≈ 503Hz</div>
+    </div>
+    <div class="ex-ans">정답: 약 503Hz</div>
+  </div>
+</div>
+
+<!-- ===== CH7 ===== -->
+<div class="sec" id="ch7">
+  <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">콘덴서와 정전용량</span><span class="med">빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">정전용량 기본</div>
+      <div class="formula">
+        <div class="f-label">정전용량 정의</div>
+        <div class="f-eq">C = Q / V [F, 패럿]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">평행판 콘덴서</div>
+        <div class="f-eq">C = ε₀εr × A/d [F]</div>
+        <div class="f-note">ε₀=8.85×10⁻¹²F/m, εr=비유전율, A=면적, d=간격</div>
+      </div>
+      <ul>
+        <li>면적(A)↑ → C↑ (비례)</li>
+        <li>간격(d)↑ → C↓ (반비례)</li>
+        <li>비유전율(εr)↑ → C↑ (비례)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">콘덴서 축적 에너지</div>
+        <div class="f-eq">W = ½CV² = Q²/(2C) [J]</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">콘덴서 직·병렬 (저항과 반대!)</div>
+      <table>
+        <tr><th>연결</th><th>합성 C</th><th>저항과 비교</th></tr>
+        <tr><td>직렬</td><td>1/C = 1/C₁ + 1/C₂</td><td>저항 병렬과 동일</td></tr>
+        <tr><td>병렬</td><td>C = C₁ + C₂</td><td>저항 직렬과 동일</td></tr>
+      </table>
+      <div class="warn"><strong>⚠ 시험 함정!</strong> 콘덴서는 저항과 직·병렬이 반대. 병렬로 연결할수록 용량이 커짐</div>
+      <div class="formula">
+        <div class="f-label">2개 직렬</div>
+        <div class="f-eq">C합 = C₁C₂/(C₁+C₂)</div>
+        <div class="f-note">저항 병렬과 같은 공식!</div>
+      </div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 16 — 콘덴서 직렬</div>
+    <div class="ex-q">4μF과 12μF을 직렬 연결한 합성 정전용량은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">C = (4×12)/(4+12) = 48/16 = 3μF</div>
+    </div>
+    <div class="ex-ans">정답: 3μF (항상 가장 작은 값보다 작음)</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 17 — 축적 에너지</div>
+    <div class="ex-q">100μF 콘덴서에 200V 충전 시 축적 에너지는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">C = 100×10⁻⁶F, V = 200V</div>
+      <div class="ex-step">W = ½CV² = ½ × 100×10⁻⁶ × 200² = ½ × 10⁻⁴ × 40,000 = 2J</div>
+    </div>
+    <div class="ex-ans">정답: 2J</div>
+  </div>
+</div>
+
+<!-- ===== CH8 ===== -->
+<div class="sec" id="ch8">
+  <div class="sec-head"><span class="sec-num">08</span><span class="sec-title">키르히호프 법칙 실전 적용</span><span class="med">빈출</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">KCL — 전류 법칙</div>
+      <div class="formula">
+        <div class="f-label">제1법칙 (접속점)</div>
+        <div class="f-eq">ΣI(유입) = ΣI(유출)</div>
+        <div class="f-note">또는: Σ전체전류 = 0</div>
+      </div>
+      <ul>
+        <li>적용: 회로의 접속점(Node)에서</li>
+        <li>직관적 이해: 물이 합류하는 지점과 같음</li>
+        <li>예: 3A + 2A가 들어오면 → 5A가 나감</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">KVL — 전압 법칙</div>
+      <div class="formula">
+        <div class="f-label">제2법칙 (폐회로)</div>
+        <div class="f-eq">ΣEMFs = ΣVoltage drops</div>
+        <div class="f-note">또는: 폐회로 한 바퀴 전압 합 = 0</div>
+      </div>
+      <ul>
+        <li>적용: 폐회로(Loop)에서</li>
+        <li>직관적 이해: 출발지로 돌아오면 높이 차이 = 0</li>
+        <li>부호 규칙: 전류 방향으로 저항 통과 → 전압 강하(–)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 18 — KVL 적용</div>
+    <div class="ex-q">10V 전원에 2Ω과 3Ω이 직렬 연결. KVL로 각 저항의 전압강하 확인</div>
+    <div class="ex-steps">
+      <div class="ex-step">전류: I = 10/(2+3) = 2A</div>
+      <div class="ex-step">V₂ = I×2 = 4V, V₃ = I×3 = 6V</div>
+      <div class="ex-step">KVL 검증: 10V = 4V + 6V ✓ (기전력 = 전압강하 합)</div>
+    </div>
+    <div class="ex-ans">V₂=4V, V₃=6V — KVL 성립</div>
+  </div>
+</div>
+
+<!-- ===== CH9 ===== -->
+<div class="sec" id="ch9">
+  <div class="sec-head"><span class="sec-num">09</span><span class="sec-title">3상 교류 (2025년 강화 출제)</span><span class="hot">신출제</span></div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">Y결선 (스타결선)</div>
+      <div class="formula">
+        <div class="f-label">선간전압 vs 상전압</div>
+        <div class="f-eq">VL = √3 × Vph</div>
+        <div class="f-note">선간전압이 상전압의 √3배</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">선전류 vs 상전류</div>
+        <div class="f-eq">IL = Iph (같음)</div>
+      </div>
+      <ul>
+        <li>중성점 접지 가능 → 안전성 높음</li>
+        <li>220V/380V 계통: 상전압 220V, 선간전압 380V</li>
+        <li>3상 4선식: Y결선 + 중성선</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">Δ결선 (델타결선)</div>
+      <div class="formula">
+        <div class="f-label">선간전압 vs 상전압</div>
+        <div class="f-eq">VL = Vph (같음)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">선전류 vs 상전류</div>
+        <div class="f-eq">IL = √3 × Iph</div>
+        <div class="f-note">선전류가 상전류의 √3배</div>
+      </div>
+      <ul>
+        <li>중성점 없음 → 중성선 불가</li>
+        <li>1상 고장 시 V결선으로 운전 가능</li>
+      </ul>
+    </div>
+  </div>
+  <div class="theory-grid">
+    <div class="tc">
+      <div class="tc-title">3상 전력</div>
+      <div class="formula">
+        <div class="f-label">3상 유효전력</div>
+        <div class="f-eq">P = √3 × VL × IL × cosθ [W]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">또는</div>
+        <div class="f-eq">P = 3 × Vph × Iph × cosθ [W]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">3상 피상전력</div>
+        <div class="f-eq">Pa = √3 × VL × IL [VA]</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">Y결선 ↔ Δ결선 변환 비교</div>
+      <table>
+        <tr><th>구분</th><th>Y결선</th><th>Δ결선</th></tr>
+        <tr><td>선간전압</td><td>√3 × Vph</td><td>Vph</td></tr>
+        <tr><td>선전류</td><td>Iph</td><td>√3 × Iph</td></tr>
+        <tr><td>중성점</td><td>있음</td><td>없음</td></tr>
+        <tr><td>절연</td><td>유리</td><td>불리</td></tr>
+      </table>
+      <div class="tip"><strong>√3 위치 암기:</strong> Y결선=전압에 √3배 / Δ결선=전류에 √3배</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 19 — 3상 전력</div>
+    <div class="ex-q">선간전압 380V, 선전류 10A, 역률 0.8인 3상 부하의 유효전력은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">P = √3 × VL × IL × cosθ</div>
+      <div class="ex-step">= 1.732 × 380 × 10 × 0.8</div>
+      <div class="ex-step">= 1.732 × 3,040 ≈ 5,265W ≈ 5.27kW</div>
+    </div>
+    <div class="ex-ans">정답: 약 5.27kW</div>
+  </div>
+</div>
+
+<!-- ===== 총정리 ===== -->
+<div class="sec" id="summary">
+  <div class="sec-head"><span class="sec-num">📌</span><span class="sec-title">전기이론 최종 핵심 공식 총정리 (시험장 직전 확인용)</span></div>
+  <div style="background:var(--s2);border:1px solid rgba(248,81,73,0.3);border-radius:12px;padding:20px;">
+    <table>
+      <tr><th>공식명</th><th>수식</th><th>단위</th><th>중요도</th></tr>
+      <tr><td>옴의 법칙</td><td>V = IR</td><td>V, A, Ω</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>전력 (3가지)</td><td>P = VI = I²R = V²/R</td><td>W</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>병렬합성저항</td><td>R = R₁R₂/(R₁+R₂)</td><td>Ω</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>교류 실효값</td><td>V = Vm/√2 = 0.707Vm</td><td>V</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>임피던스</td><td>Z = √[R²+(XL-XC)²]</td><td>Ω</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>유효전력(교류)</td><td>P = VIcosθ</td><td>W</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>역률</td><td>cosθ = P/Pa = R/Z</td><td>—</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>줄의 법칙</td><td>H = 0.24I²Rt</td><td>cal</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>공진주파수</td><td>fr = 1/(2π√LC)</td><td>Hz</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>유도리액턴스</td><td>XL = 2πfL = ωL</td><td>Ω</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>용량리액턴스</td><td>XC = 1/(2πfC)</td><td>Ω</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>전자력</td><td>F = BIL</td><td>N</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>콘덴서 에너지</td><td>W = ½CV²</td><td>J</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>3상 전력</td><td>P = √3·VL·IL·cosθ</td><td>W</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>온도보정 저항</td><td>Rt = R₀(1+αΔt)</td><td>Ω</td><td><span class="med">빈출</span></td></tr>
+    </table>
+  </div>
+</div>
+
+</div>
+<script>
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

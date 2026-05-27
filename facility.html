@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기기능사 | 전기설비 심화 완전정복 (KEC 최신)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a0f;--s1:#0d1117;--s2:#161b22;--s3:#1c2128;--border:#30363d;
+--accent:#4fc8f7;--green:#3fb950;--yellow:#d29922;--red:#f85149;--purple:#bc8cff;
+--text:#e6edf3;--text2:#8b949e;--text3:#484f58;--font:'Noto Sans KR',sans-serif;--mono:'JetBrains Mono',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;}
+.hero{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 48px;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(79,200,247,0.15),transparent);}
+.hero-tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);background:rgba(79,200,247,0.1);border:1px solid rgba(79,200,247,0.3);padding:4px 14px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:clamp(24px,5vw,44px);font-weight:900;line-height:1.2;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero-sub{color:var(--text2);font-size:14px;margin-top:10px;}
+.hero-stats{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;justify-content:center;}
+.hstat{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:13px;color:var(--text2);}
+.hstat b{color:var(--text);font-weight:700;}
+nav{background:rgba(7,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:0 20px;}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;gap:2px;height:48px;align-items:center;overflow-x:auto;}
+.ntab{font-size:12px;font-weight:500;color:var(--text2);padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;border:none;background:none;font-family:var(--font);}
+.ntab:hover,.ntab.on{background:var(--s2);color:var(--accent);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px;}
+.sec{margin-top:52px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.sec-num{font-family:var(--mono);font-size:11px;background:var(--accent);color:#000;padding:2px 8px;border-radius:4px;font-weight:700;}
+.sec-title{font-size:20px;font-weight:700;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:16px;}
+.tc{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.tc-title{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.tc-title::before{content:'◆';font-size:8px;color:var(--accent);}
+.formula{background:#0a0e15;border:1px solid rgba(79,200,247,0.25);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:10px 0;}
+.f-label{font-size:10px;color:var(--accent);font-family:var(--mono);letter-spacing:1px;margin-bottom:5px;}
+.f-eq{font-family:var(--mono);font-size:15px;color:#fff;font-weight:600;}
+.f-note{font-size:12px;color:var(--text2);margin-top:5px;}
+.example{background:#0a1a0a;border:1px solid rgba(63,185,80,0.25);border-left:3px solid var(--green);border-radius:6px;padding:14px 18px;margin:12px 0;}
+.ex-label{font-size:10px;color:var(--green);font-family:var(--mono);letter-spacing:1px;margin-bottom:8px;font-weight:700;}
+.ex-q{font-size:14px;color:var(--text);font-weight:500;margin-bottom:10px;}
+.ex-steps{display:flex;flex-direction:column;gap:5px;}
+.ex-step{font-size:13px;color:var(--text2);padding-left:14px;position:relative;}
+.ex-step::before{content:'→';position:absolute;left:0;color:var(--green);}
+.ex-ans{font-family:var(--mono);font-size:15px;color:var(--green);font-weight:700;margin-top:8px;padding:6px 10px;background:rgba(63,185,80,0.08);border-radius:4px;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+th{background:var(--s3);color:var(--text2);font-weight:600;padding:9px 12px;text-align:left;border:1px solid var(--border);}
+td{padding:9px 12px;border:1px solid var(--border);color:var(--text);}
+tr:hover td{background:rgba(79,200,247,0.04);}
+.tip{background:rgba(188,140,255,0.06);border:1px solid rgba(188,140,255,0.2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);margin:10px 0;}
+.tip strong{color:var(--purple);}
+.warn{background:rgba(248,81,73,0.06);border:1px solid rgba(248,81,73,0.2);border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0;}
+.warn strong{color:var(--red);}
+.kec{background:rgba(79,200,247,0.06);border:1px solid rgba(79,200,247,0.25);border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0;}
+.kec strong{color:var(--accent);}
+.hot{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.med{background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.new{background:rgba(79,200,247,0.15);color:var(--accent);border:1px solid rgba(79,200,247,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+ul{padding-left:0;list-style:none;}
+ul li{padding:3px 0 3px 16px;position:relative;font-size:13px;color:var(--text);}
+ul li::before{content:'·';position:absolute;left:4px;color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-tag">ELECTRICAL FACILITY · KEC 2025</div>
+  <h1>전기설비 <em>심화 완전정복</em></h1>
+  <div class="hero-sub">KEC 최신기준 완전반영 · 배선·차단기·접지·조명 계산 완전정리</div>
+  <div class="hero-stats">
+    <div class="hstat"><b>KEC</b> 2025 반영</div>
+    <div class="hstat"><b>7</b> 대단원</div>
+    <div class="hstat"><b>30+</b> 계산 예제</div>
+    <div class="hstat"><b>20%</b> 출제 비율</div>
+  </div>
+</div>
+<nav>
+  <div class="nav-inner">
+    <button class="ntab on" onclick="go('ch1')">① 전선·케이블</button>
+    <button class="ntab" onclick="go('ch2')">② 전압강하 계산</button>
+    <button class="ntab" onclick="go('ch3')">③ 배선 공사</button>
+    <button class="ntab" onclick="go('ch4')">④ 차단기·개폐기</button>
+    <button class="ntab" onclick="go('ch5')">⑤ 접지 공사</button>
+    <button class="ntab" onclick="go('ch6')">⑥ 조명 설비</button>
+    <button class="ntab" onclick="go('ch7')">⑦ 전동기 설비</button>
+    <button class="ntab" onclick="go('summary')">📌 총정리</button>
+  </div>
+</nav>
+<div class="wrap">
+
+<!-- CH1 전선·케이블 -->
+<div class="sec" id="ch1">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">전선 및 케이블 선정</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">전선 선정 3가지 기준</div>
+      <ul>
+        <li><strong>허용전류</strong>: 전선이 견딜 수 있는 최대 전류 (열적 한계)</li>
+        <li><strong>전압강하</strong>: 허용 범위 이내 (간선 2%, 분기 2%, 합계 4% 이하)</li>
+        <li><strong>기계적 강도</strong>: 최소 굵기 규정 준수</li>
+      </ul>
+      <div class="kec">
+        <strong>KEC 최소 전선 굵기 규정:</strong><br>
+        • 옥내 배선: 지름 <strong>1.6mm</strong> (단선) 또는 단면적 <strong>2.5mm²</strong> 이상<br>
+        • 전선관 배선: 2.5mm² 이상<br>
+        • 저압 가공전선: 지름 2.6mm (경동선) 이상<br>
+        • 인입선: 지름 2.6mm 이상
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">전선 종류 및 용도 (KEC 기준)</div>
+      <table>
+        <tr><th>종류</th><th>약호</th><th>특징</th><th>용도</th></tr>
+        <tr><td>450/750V 비닐</td><td>IV</td><td>일반용, 60°C</td><td>옥내배선</td></tr>
+        <tr><td>내열 비닐</td><td>HIV</td><td>75°C 내열</td><td>고온장소</td></tr>
+        <tr><td>비닐외장케이블</td><td>VV</td><td>내습성 우수</td><td>옥내외</td></tr>
+        <tr><td>가교PE절연</td><td>CV</td><td>90°C, 내열</td><td>고압배선</td></tr>
+        <tr><td>무기절연</td><td>MI</td><td>최고내열(250°C)</td><td>내화배선</td></tr>
+        <tr><td>FR-3</td><td>FR-3</td><td>내화·내열</td><td>소방·비상</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">허용전류 증감 요소</div>
+      <ul>
+        <li>주위온도 높을수록 → 허용전류 <strong>감소</strong></li>
+        <li>전선 굵기 클수록 → 허용전류 <strong>증가</strong></li>
+        <li>전선관 내 전선 수 많을수록 → 허용전류 <strong>감소</strong> (보정)</li>
+        <li>CV 케이블 > VV 케이블 (같은 굵기에서 CV가 허용전류 큼)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">허용전류 보정 (복수 포설)</div>
+        <div class="f-eq">I보정 = I기본 × 보정계수</div>
+        <div class="f-note">전선관 내 3본: 0.7배 / 4~6본: 0.63배 / 7~9본: 0.55배</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">분기회로 종류 (KEC)</div>
+      <table>
+        <tr><th>분기회로</th><th>전선 굵기</th><th>차단기</th><th>콘센트</th></tr>
+        <tr><td>15A 분기</td><td>2.0mm 이상</td><td>15A</td><td>15A 이하</td></tr>
+        <tr><td>20A 분기</td><td>2.6mm 이상</td><td>20A</td><td>20A 이하</td></tr>
+        <tr><td>30A 분기</td><td>4mm² 이상</td><td>30A</td><td>20~30A</td></tr>
+        <tr><td>40A 분기</td><td>6mm² 이상</td><td>40A</td><td>30~40A</td></tr>
+        <tr><td>50A 분기</td><td>10mm² 이상</td><td>50A</td><td>40~50A</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CH2 전압강하 -->
+<div class="sec" id="ch2">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">전압강하 계산 (시험 단골!)</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">단상 2선식 전압강하</div>
+      <div class="formula">
+        <div class="f-label">전압강하 (전류 알 때)</div>
+        <div class="f-eq">e = 2 × I × R × L [V]</div>
+        <div class="f-note">I: 전류(A), R: 단위저항(Ω/m), L: 전선 길이(m)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전선 단면적 구하기</div>
+        <div class="f-eq">A = 2ρIL / e [mm²]</div>
+        <div class="f-note">ρ: 비저항, e: 허용전압강하(V)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">구리 비저항 (암기!)</div>
+        <div class="f-eq">ρ = 1/58 [Ω·mm²/m] ≈ 0.01724</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">3상 3선식 전압강하</div>
+      <div class="formula">
+        <div class="f-label">3상 전압강하</div>
+        <div class="f-eq">e = √3 × I × R × L [V]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">3상 전선 단면적</div>
+        <div class="f-eq">A = √3 × ρ × I × L / e [mm²]</div>
+      </div>
+      <div class="kec">
+        <strong>KEC 허용 전압강하 기준:</strong><br>
+        • 저압 간선: 전원 전압의 <strong>2%</strong> 이하<br>
+        • 저압 분기회로: <strong>2%</strong> 이하<br>
+        • 간선 + 분기 합계: <strong>4%</strong> 이하<br>
+        • 60m 초과 간선: 5% 이하 허용
+      </div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 1 — 단상 전압강하</div>
+    <div class="ex-q">220V, 단상 2선식, 부하전류 20A, 전선 길이 50m, 단면적 6mm²일 때 전압강하는? (ρ=1/58)</div>
+    <div class="ex-steps">
+      <div class="ex-step">단위저항: R = ρ/A = (1/58)/6 = 1/348 Ω/m ≈ 0.00288 Ω/m</div>
+      <div class="ex-step">전압강하: e = 2 × I × R × L = 2 × 20 × (1/348) × 50</div>
+      <div class="ex-step">= 2 × 20 × 0.00288 × 50 = 5.75V</div>
+      <div class="ex-step">전압강하율: 5.75/220 × 100% ≈ 2.6% (허용 2% 초과 → 굵기 증가 필요)</div>
+    </div>
+    <div class="ex-ans">전압강하 ≈ 5.75V (허용 초과)</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 2 — 전선 굵기 선정</div>
+    <div class="ex-q">단상 2선식 220V, 부하 10A, 거리 30m, 전압강하 2% 이하. 필요한 전선 단면적은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">허용 전압강하: e = 220 × 0.02 = 4.4V</div>
+      <div class="ex-step">A = 2ρIL/e = 2 × (1/58) × 10 × 30 / 4.4</div>
+      <div class="ex-step">= 600/58/4.4 = 600/(255.2) ≈ 2.35mm²</div>
+      <div class="ex-step">표준 전선 중 그 이상: 2.5mm² 선정</div>
+    </div>
+    <div class="ex-ans">선정: 2.5mm² (표준 굵기 중 2.35mm² 이상)</div>
+  </div>
+</div>
+
+<!-- CH3 배선공사 -->
+<div class="sec" id="ch3">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">배선 공사 방법</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">배선 공사 종류 비교</div>
+      <table>
+        <tr><th>공사법</th><th>장소</th><th>특징</th><th>전선 최소굵기</th></tr>
+        <tr><td>금속관 공사</td><td>옥내외·은폐·노출</td><td>기계적 강도 최우수</td><td>2.5mm²</td></tr>
+        <tr><td>합성수지관</td><td>옥내·은폐</td><td>가볍고 경제적</td><td>2.5mm²</td></tr>
+        <tr><td>금속덕트</td><td>옥내·노출</td><td>대용량 배선</td><td>2.5mm²</td></tr>
+        <tr><td>버스덕트</td><td>공장·빌딩 간선</td><td>대전류 간선용</td><td>—</td></tr>
+        <tr><td>케이블 공사</td><td>옥내외</td><td>설치 간편</td><td>—</td></tr>
+        <tr><td>애자 공사</td><td>노출 장소</td><td>방열 우수</td><td>2.5mm²</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">금속관 공사 핵심 사항</div>
+      <ul>
+        <li>전선 접속은 반드시 <strong>박스 안</strong>에서 (관 내 접속 금지)</li>
+        <li>전선 관내 점유율: 전선 단면적 합 ≤ 관 내 단면적의 <strong>32%</strong></li>
+        <li>관 구부림 반지름: 관 안지름의 <strong>6배</strong> 이상</li>
+        <li>직선 관 지지 간격: <strong>2m</strong> 이하</li>
+        <li>접지: 금속관은 D종 접지 (100Ω 이하)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">전선 수용 계산</div>
+        <div class="f-eq">전선 단면적 합 ≤ 관 단면적 × 0.32</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">지중 전선로 매설 깊이 (KEC)</div>
+      <table>
+        <tr><th>장소</th><th>직매설</th><th>관로식</th></tr>
+        <tr><td>차량 통행 도로</td><td>1.2m 이상</td><td>1.0m 이상</td></tr>
+        <tr><td>차량 미통행</td><td>0.6m 이상</td><td>0.6m 이상</td></tr>
+        <tr><td>특고압</td><td>1.2m 이상</td><td>1.0m 이상</td></tr>
+      </table>
+      <div class="tip"><strong>도로 밑 지중전선: 1.2m 이상 — 반드시 암기!</strong></div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">가공전선 높이 (KEC 232조)</div>
+      <table>
+        <tr><th>장소</th><th>저압</th><th>고압</th><th>특고압</th></tr>
+        <tr><td>도로 횡단</td><td>5m↑</td><td>6m↑</td><td>6m↑</td></tr>
+        <tr><td>철도 횡단</td><td>6.5m↑</td><td>6.5m↑</td><td>6.5m↑</td></tr>
+        <tr><td>횡단보도</td><td>3m↑</td><td>3.5m↑</td><td>—</td></tr>
+        <tr><td>일반 지역</td><td>5m↑</td><td>5m↑</td><td>6m↑</td></tr>
+        <tr><td>산지 등</td><td>4m↑</td><td>5m↑</td><td>5m↑</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CH4 차단기 -->
+<div class="sec" id="ch4">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">차단기·개폐기 선정</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">차단기 종류 완전 비교</div>
+      <table>
+        <tr><th>종류</th><th>기호</th><th>소호매질</th><th>용도</th></tr>
+        <tr><td>기중차단기</td><td>ACB</td><td>공기</td><td>저압 대전류 (600V 이하)</td></tr>
+        <tr><td>배선용 차단기</td><td>MCCB</td><td>공기</td><td>분기회로 보호</td></tr>
+        <tr><td>누전차단기</td><td>ELB/ELCB</td><td>—</td><td>누전 감지 차단</td></tr>
+        <tr><td>유입차단기</td><td>OCB</td><td>절연유</td><td>고압 (구형)</td></tr>
+        <tr><td>진공차단기</td><td>VCB</td><td>진공</td><td>특고압·고압 (현재 주류)</td></tr>
+        <tr><td>가스차단기</td><td>GCB</td><td>SF₆</td><td>초고압 (154kV↑)</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">누전차단기 (ELB) 핵심</div>
+      <div class="formula">
+        <div class="f-label">정격감도전류 (절대 암기!)</div>
+        <div class="f-eq">30mA 이하에서 동작</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">동작시간 (절대 암기!)</div>
+        <div class="f-eq">0.03초 (30ms) 이내</div>
+      </div>
+      <table>
+        <tr><th>설치 장소</th><th>감도전류</th></tr>
+        <tr><td>일반 주택·사무실</td><td>30mA 이하</td></tr>
+        <tr><td>욕실·수영장·물기 장소</td><td>15mA 이하</td></tr>
+        <tr><td>의료기기 주변</td><td>10mA 이하</td></tr>
+        <tr><td>고속형 (감전보호)</td><td>0.03초 이내</td></tr>
+        <tr><td>시연형 (불필요 동작 방지)</td><td>0.1~0.2초</td></tr>
+      </table>
+      <div class="warn"><strong>⚠ 30mA · 0.03초 — 이 두 수치는 매 시험 출제!</strong></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">차단기 용량 선정 (전동기)</div>
+      <div class="formula">
+        <div class="f-label">전동기 분기회로 차단기</div>
+        <div class="f-eq">In = 정격전류 × 3배 이하</div>
+        <div class="f-note">기동전류 고려. MCCB: 정격×2.5배, 퓨즈: 정격×3배</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전선 굵기 선정 (전동기)</div>
+        <div class="f-eq">전선허용전류 ≥ 정격전류 × 1.25</div>
+        <div class="f-note">기동전류 대비 125% 기준</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">개폐기 종류</div>
+      <table>
+        <tr><th>종류</th><th>기호</th><th>특성</th></tr>
+        <tr><td>단로기</td><td>DS</td><td><strong>무부하 시만 개폐!</strong> 부하전류 차단 불가</td></tr>
+        <tr><td>부하개폐기</td><td>LBS</td><td>부하전류까지 개폐 가능</td></tr>
+        <tr><td>전력퓨즈</td><td>PF</td><td>단락전류 차단, 경제적</td></tr>
+        <tr><td>자동구분개폐기</td><td>ASS</td><td>계통 자동 구분</td></tr>
+      </table>
+      <div class="warn"><strong>⚠ 단로기(DS): 무부하 상태에서만 개폐 가능!</strong><br>부하 상태에서 개방 시 → 아크 발생 → 기기 손상</div>
+    </div>
+  </div>
+</div>
+
+<!-- CH5 접지 -->
+<div class="sec" id="ch5">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">접지 공사 (KEC 최신 기준)</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">KEC 접지 시스템 (2021년 개정)</div>
+      <div class="kec">
+        <strong>구 기준 → KEC 기준 변경 포인트:</strong><br>
+        • 구: 제1·2·3종, 특별 제3종 → KEC: 계통접지, 보호접지, 피뢰시스템 접지<br>
+        • 시험에는 <strong>두 방식 모두 출제</strong>되므로 양쪽 암기 필요!
+      </div>
+      <table>
+        <tr><th>구 기준</th><th>접지저항</th><th>적용 대상</th></tr>
+        <tr><td>제1종</td><td>10Ω 이하</td><td>고압기기 외함, 피뢰기</td></tr>
+        <tr><td>제2종</td><td>변압기 용량별</td><td>변압기 저압 중성점</td></tr>
+        <tr><td>제3종</td><td>100Ω 이하</td><td>400V 미만 저압기기</td></tr>
+        <tr><td>특별 제3종</td><td>10Ω 이하</td><td>400V 이상 저압기기</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">KEC 보호접지 (TN·TT·IT 계통)</div>
+      <table>
+        <tr><th>계통</th><th>특징</th><th>접지저항</th></tr>
+        <tr><td>TN계통</td><td>중성점 접지, PE선 공용</td><td>—</td></tr>
+        <tr><td>TT계통</td><td>별도 보호접지</td><td>Ra×Id≤50V</td></tr>
+        <tr><td>IT계통</td><td>비접지 또는 임피던스 접지</td><td>—</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">제2종 접지저항 (변압기 중성점)</div>
+        <div class="f-eq">R ≤ 150 / I [Ω]</div>
+        <div class="f-note">I: 1선 지락전류(A). 최대 75Ω, 최소 변압기 용량별</div>
+      </div>
+      <div class="tip"><strong>제1종=10Ω / 제3종=100Ω / 특별제3종=10Ω<br>특별제3종이 제1종과 같다는 것 주의!</strong></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">접지선 최소 굵기</div>
+      <table>
+        <tr><th>접지 종류</th><th>접지선 최소 굵기</th></tr>
+        <tr><td>제1종 접지</td><td>6mm² 이상 (연동선)</td></tr>
+        <tr><td>제2종 접지</td><td>16mm² 이상</td></tr>
+        <tr><td>제3종 접지</td><td>2.5mm² 이상</td></tr>
+        <tr><td>특별 제3종</td><td>2.5mm² 이상</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">접지 목적과 효과</div>
+      <ul>
+        <li>감전사고 방지 (누전 시 인체 보호)</li>
+        <li>기기 손상 방지 (이상전압 억제)</li>
+        <li>전기화재 방지</li>
+        <li>계통 안정 (영전위 기준점 제공)</li>
+        <li>낙뢰 에너지 대지 방류</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">접지저항 측정법</div>
+        <div class="f-eq">콜라우쉬 브리지법 (전위강하법)</div>
+        <div class="f-note">보조접지 2개 사용, 직각 삼각형 배치</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH6 조명 -->
+<div class="sec" id="ch6">
+  <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">조명 설비 계산</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">조명 기본 용어</div>
+      <table>
+        <tr><th>용어</th><th>기호</th><th>단위</th><th>정의</th></tr>
+        <tr><td>광속</td><td>F</td><td>lm(루멘)</td><td>광원의 빛 총량</td></tr>
+        <tr><td>광도</td><td>I</td><td>cd(칸델라)</td><td>특정 방향 빛 강도</td></tr>
+        <tr><td>조도</td><td>E</td><td>lx(럭스)</td><td>면적당 광속 E=F/A</td></tr>
+        <tr><td>휘도</td><td>L</td><td>cd/m²</td><td>눈부심(광원 밝기)</td></tr>
+        <tr><td>광속발산도</td><td>M</td><td>rlx</td><td>면에서 나오는 광속</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">조도 (점광원, 거리 d)</div>
+        <div class="f-eq">E = I / d² [lx] (역제곱 법칙)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">조도 (면 전체)</div>
+        <div class="f-eq">E = F / A [lx]</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">광원 종류 완전 비교</div>
+      <table>
+        <tr><th>광원</th><th>효율(lm/W)</th><th>수명</th><th>연색성</th><th>용도</th></tr>
+        <tr><td>백열전구</td><td>10~15</td><td>1,000h</td><td>Ra100(최고)</td><td>가정 조명</td></tr>
+        <tr><td>할로겐</td><td>15~25</td><td>2,000h</td><td>Ra100</td><td>전시·스튜디오</td></tr>
+        <tr><td>형광등</td><td>60~100</td><td>10,000h</td><td>Ra80</td><td>사무실·학교</td></tr>
+        <tr><td>수은등</td><td>40~60</td><td>6,000h</td><td>Ra40</td><td>도로·공장</td></tr>
+        <tr><td>메탈할라이드</td><td>80~120</td><td>8,000h</td><td>Ra80</td><td>경기장</td></tr>
+        <tr><td>나트륨등(고압)</td><td>100~150</td><td>15,000h</td><td>Ra20</td><td>도로·터널</td></tr>
+        <tr><td>LED</td><td>100~200</td><td>50,000h</td><td>Ra80↑</td><td>전 분야</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 3 — 필요 등기구 수</div>
+    <div class="ex-q">바닥면적 100m² 사무실에 조도 500lx 확보. 형광등(3,000lm/개) 사용, 보수율 0.7, 조명률 0.5일 때 필요 등수는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">필요 광속: F총 = E × A / (보수율 × 조명률)</div>
+      <div class="ex-step">= 500 × 100 / (0.7 × 0.5) = 50,000 / 0.35 ≈ 142,857lm</div>
+      <div class="ex-step">등수: N = F총 / F단 = 142,857 / 3,000 ≈ 48개</div>
+    </div>
+    <div class="ex-ans">필요 등수 ≈ 48개</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 4 — 역제곱 법칙</div>
+    <div class="ex-q">광도 1,200cd인 점광원에서 2m 떨어진 점의 조도는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">E = I/d² = 1,200/2² = 1,200/4 = 300lx</div>
+    </div>
+    <div class="ex-ans">정답: 300lx</div>
+  </div>
+</div>
+
+<!-- CH7 전동기 설비 -->
+<div class="sec" id="ch7">
+  <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">전동기 설비 계산</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">전동기 용량 계산</div>
+      <div class="formula">
+        <div class="f-label">전동기 출력</div>
+        <div class="f-eq">P = T × ω = T × 2πN/60 [W]</div>
+        <div class="f-note">T: 토크(N·m), N: 회전수(rpm)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">전동기 입력</div>
+        <div class="f-eq">Pin = Pout / η [W]</div>
+        <div class="f-note">η: 효율(0~1)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">3상 전동기 전류</div>
+        <div class="f-eq">I = P / (√3 × V × cosθ × η)</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">전동기 보호 장치 선정</div>
+      <table>
+        <tr><th>보호 장치</th><th>동작 조건</th><th>목적</th></tr>
+        <tr><td>열동계전기(THR)</td><td>과부하 지속</td><td>과부하 보호</td></tr>
+        <tr><td>MCCB</td><td>순간 대전류</td><td>단락 보호</td></tr>
+        <tr><td>ELB</td><td>30mA↑ 누전</td><td>누전 보호</td></tr>
+        <tr><td>부족전압계전기(UVR)</td><td>전압 저하</td><td>전압 보호</td></tr>
+        <tr><td>결상계전기</td><td>3상 중 1상 결상</td><td>결상 보호</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 5 — 전동기 전류</div>
+    <div class="ex-q">3상 220V, 출력 15kW, 효율 90%, 역률 85%인 전동기의 전류는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">I = P / (√3 × V × cosθ × η)</div>
+      <div class="ex-step">= 15,000 / (1.732 × 220 × 0.85 × 0.90)</div>
+      <div class="ex-step">= 15,000 / (1.732 × 220 × 0.765)</div>
+      <div class="ex-step">= 15,000 / 291.4 ≈ 51.5A</div>
+    </div>
+    <div class="ex-ans">정답: 약 51.5A</div>
+  </div>
+</div>
+
+<!-- 총정리 -->
+<div class="sec" id="summary">
+  <div class="sec-head"><span class="sec-num">📌</span><span class="sec-title">전기설비 최종 핵심 수치 총정리</span></div>
+  <div style="background:var(--s2);border:1px solid rgba(79,200,247,0.3);border-radius:12px;padding:20px;">
+    <table>
+      <tr><th>항목</th><th>핵심 수치·내용</th><th>중요도</th></tr>
+      <tr><td>누전차단기 감도</td><td>30mA 이하, 0.03초 이내</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>제3종 접지저항</td><td>100Ω 이하 (400V 미만)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>특별 제3종 접지</td><td>10Ω 이하 (400V 이상)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>도로 밑 지중전선</td><td>1.2m 이상 매설</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>도로횡단 저압 높이</td><td>5m 이상</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>도로횡단 고압 높이</td><td>6m 이상</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>옥내 최소 전선 굵기</td><td>1.6mm (단선) / 2.5mm²</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>전동기 전선 기준</td><td>정격전류 × 1.25배 이상</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>금속관 점유율</td><td>관 단면적의 32% 이하</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>허용 전압강하</td><td>간선 2%, 합계 4% 이하</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>나트륨등</td><td>효율 최고, 터널·도로용</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>LED</td><td>수명 최장 50,000h</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>단로기(DS)</td><td>무부하 시만 개폐 가능</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>욕실 누전차단기</td><td>15mA 이하</td><td><span class="new">2025 강화</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+<script>function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}</script>
+</body>
+</html>

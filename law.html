@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기기능사 | 전기법규·안전 심화 완전정복</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a0f;--s1:#0d1117;--s2:#161b22;--s3:#1c2128;--border:#30363d;
+--accent:#bc8cff;--green:#3fb950;--yellow:#d29922;--red:#f85149;--blue:#58a6ff;
+--text:#e6edf3;--text2:#8b949e;--text3:#484f58;--font:'Noto Sans KR',sans-serif;--mono:'JetBrains Mono',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;}
+.hero{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 48px;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(188,140,255,0.15),transparent);}
+.hero-tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);background:rgba(188,140,255,0.1);border:1px solid rgba(188,140,255,0.3);padding:4px 14px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:clamp(24px,5vw,44px);font-weight:900;line-height:1.2;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero-sub{color:var(--text2);font-size:14px;margin-top:10px;}
+.hero-stats{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;justify-content:center;}
+.hstat{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:13px;color:var(--text2);}
+.hstat b{color:var(--text);font-weight:700;}
+nav{background:rgba(7,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:0 20px;}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;gap:2px;height:48px;align-items:center;overflow-x:auto;}
+.ntab{font-size:12px;font-weight:500;color:var(--text2);padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;border:none;background:none;font-family:var(--font);}
+.ntab:hover,.ntab.on{background:var(--s2);color:var(--accent);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px;}
+.sec{margin-top:52px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.sec-num{font-family:var(--mono);font-size:11px;background:var(--accent);color:#000;padding:2px 8px;border-radius:4px;font-weight:700;}
+.sec-title{font-size:20px;font-weight:700;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:16px;}
+.tc{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.tc-title{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.tc-title::before{content:'◆';font-size:8px;color:var(--accent);}
+.formula{background:#0a0e15;border:1px solid rgba(188,140,255,0.25);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:10px 0;}
+.f-label{font-size:10px;color:var(--accent);font-family:var(--mono);letter-spacing:1px;margin-bottom:5px;}
+.f-eq{font-family:var(--mono);font-size:15px;color:#fff;font-weight:600;line-height:1.6;}
+.f-note{font-size:12px;color:var(--text2);margin-top:5px;}
+.danger{background:rgba(248,81,73,0.08);border:1px solid rgba(248,81,73,0.3);border-left:3px solid var(--red);border-radius:6px;padding:12px 16px;margin:10px 0;}
+.danger-title{font-size:10px;color:var(--red);font-family:var(--mono);letter-spacing:1px;margin-bottom:6px;font-weight:700;}
+.tip{background:rgba(188,140,255,0.06);border:1px solid rgba(188,140,255,0.2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);margin:10px 0;}
+.tip strong{color:var(--accent);}
+.kec{background:rgba(88,166,255,0.06);border:1px solid rgba(88,166,255,0.25);border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0;}
+.kec strong{color:var(--blue);}
+.step-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;}
+.step-box{background:var(--s3);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:500;}
+.step-arrow{color:var(--accent);font-size:16px;font-weight:700;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+th{background:var(--s3);color:var(--text2);font-weight:600;padding:9px 12px;text-align:left;border:1px solid var(--border);}
+td{padding:9px 12px;border:1px solid var(--border);color:var(--text);}
+tr:hover td{background:rgba(188,140,255,0.04);}
+.hot{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.med{background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.new{background:rgba(88,166,255,0.15);color:var(--blue);border:1px solid rgba(88,166,255,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+ul{padding-left:0;list-style:none;}
+ul li{padding:4px 0 4px 16px;position:relative;font-size:13px;color:var(--text);}
+ul li::before{content:'·';position:absolute;left:4px;color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-tag">ELECTRIC LAW & SAFETY · 2025 KEC</div>
+  <h1>전기법규·안전 <em>심화 완전정복</em></h1>
+  <div class="hero-sub">KEC 전압 구분 · 감전 안전 · 정전작업 · 방폭 · 수전설비 수치 완벽 암기</div>
+  <div class="hero-stats">
+    <div class="hstat"><b>KEC</b> 2025 반영</div>
+    <div class="hstat"><b>8</b> 대단원</div>
+    <div class="hstat"><b>핵심 수치</b> 완전 암기</div>
+    <div class="hstat"><b>20%</b> 출제 비율</div>
+  </div>
+</div>
+<nav>
+  <div class="nav-inner">
+    <button class="ntab on" onclick="go('ch1')">① 전압 구분</button>
+    <button class="ntab" onclick="go('ch2')">② 전선로 기준</button>
+    <button class="ntab" onclick="go('ch3')">③ 감전 안전</button>
+    <button class="ntab" onclick="go('ch4')">④ 안전 작업</button>
+    <button class="ntab" onclick="go('ch5')">⑤ 방폭 설비</button>
+    <button class="ntab" onclick="go('ch6')">⑥ 수전 설비</button>
+    <button class="ntab" onclick="go('ch7')">⑦ 피뢰 설비</button>
+    <button class="ntab" onclick="go('ch8')">⑧ 신재생에너지</button>
+    <button class="ntab" onclick="go('summary')">📌 총정리</button>
+  </div>
+</nav>
+<div class="wrap">
+
+<!-- CH1 전압 구분 -->
+<div class="sec" id="ch1">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">KEC 전압의 구분</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">KEC 전압 구분 (2021년 개정 적용)</div>
+      <div class="formula">
+        <div class="f-label">저압 기준 (절대 암기!)</div>
+        <div class="f-eq">교류(AC): 1,000V 이하<br>직류(DC): 1,500V 이하</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">고압 기준</div>
+        <div class="f-eq">AC/DC: 1,000V(1,500V) 초과 ~ 7,000V 이하</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">특고압</div>
+        <div class="f-eq">7,000V 초과</div>
+      </div>
+      <div class="danger">
+        <div class="danger-title">⚠ 구 기준 vs KEC 기준 비교</div>
+        구 기준: 저압 AC 600V / DC 750V<br>
+        KEC 기준: 저압 AC <strong>1,000V</strong> / DC <strong>1,500V</strong><br>
+        → 2021년부터 KEC 기준 적용! 시험에 양쪽 모두 출제됨
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">실생활 전압 분류 예시</div>
+      <table>
+        <tr><th>전압</th><th>구분</th><th>예시</th></tr>
+        <tr><td>110V, 220V</td><td>저압(AC)</td><td>가정용 콘센트</td></tr>
+        <tr><td>380V</td><td>저압(AC)</td><td>3상 동력용</td></tr>
+        <tr><td>600V</td><td>저압(AC)</td><td>KEC 기준 저압</td></tr>
+        <tr><td>1,000V</td><td>저압(AC) 경계</td><td>KEC 저압 상한</td></tr>
+        <tr><td>3,300V, 6,600V</td><td>고압</td><td>공장 수전</td></tr>
+        <tr><td>22.9kV</td><td>특고압</td><td>배전선로</td></tr>
+        <tr><td>154kV, 345kV</td><td>특고압</td><td>송전선로</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CH2 전선로 기준 -->
+<div class="sec" id="ch2">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">전선로 시설 기준 수치 완전 암기</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">가공전선 지상 높이</div>
+      <table>
+        <tr><th>장소</th><th>저압</th><th>고압</th><th>특고압</th></tr>
+        <tr><td>도로 횡단</td><td><strong>5m</strong></td><td><strong>6m</strong></td><td>6m</td></tr>
+        <tr><td>철도·궤도 횡단</td><td><strong>6.5m</strong></td><td>6.5m</td><td>6.5m</td></tr>
+        <tr><td>횡단보도교 위</td><td>3m</td><td>3.5m</td><td>—</td></tr>
+        <tr><td>일반 지역</td><td>5m</td><td>5m</td><td>6m</td></tr>
+        <tr><td>산지·농지</td><td>4m</td><td>5m</td><td>5m</td></tr>
+        <tr><td>보행자전용도로</td><td>2.5m</td><td>—</td><td>—</td></tr>
+      </table>
+      <div class="tip"><strong>도로횡단: 저압 5m / 고압 6m — 1m 차이 기억!</strong><br>철도횡단: 전압 상관없이 6.5m</div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">이격 거리</div>
+      <table>
+        <tr><th>구분</th><th>저압</th><th>고압</th><th>특고압</th></tr>
+        <tr><td>건조물과 이격</td><td>1.2m</td><td>2m</td><td>3m↑</td></tr>
+        <tr><td>식물과 이격</td><td>접촉 금지</td><td>0.5m</td><td>—</td></tr>
+        <tr><td>안테나와 이격</td><td>0.6m</td><td>1.5m</td><td>—</td></tr>
+        <tr><td>약전선과 이격</td><td>0.6m</td><td>0.8m</td><td>2m</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">지중 전선로 매설 깊이</div>
+        <div class="f-eq">차량 통행 도로: 1.2m 이상<br>차량 미통행: 0.6m 이상</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">전선의 최소 굵기 (가공)</div>
+      <table>
+        <tr><th>전선 종류</th><th>저압</th><th>고압</th></tr>
+        <tr><td>경동선</td><td>2.6mm</td><td>4mm</td></tr>
+        <tr><td>연동선</td><td>—</td><td>—</td></tr>
+        <tr><td>케이블</td><td>규격 이상</td><td>규격 이상</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">인입구 배선 기준</div>
+      <ul>
+        <li>인입선 최소 굵기: <strong>2.6mm</strong> (경동선)</li>
+        <li>인입선 길이: 15m 이하 (공가 제외)</li>
+        <li>지상에서 인입선 높이: 4m 이상 (도로변 5m)</li>
+        <li>인입구 방수 처리 필수</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CH3 감전 안전 -->
+<div class="sec" id="ch3">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">감전 안전 — 인체 전기 특성</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">인체 통전 전류별 영향 (완전 암기)</div>
+      <table>
+        <tr><th>전류값</th><th>인체 반응</th><th>비고</th></tr>
+        <tr><td>1mA</td><td>전류 감지 시작</td><td>최소 감지 전류</td></tr>
+        <tr><td>5mA</td><td>상당한 고통</td><td>—</td></tr>
+        <tr><td>10mA</td><td>근육 불수의 수축</td><td>이탈 불가 시작</td></tr>
+        <tr><td>20mA</td><td>근육 마비, 호흡 곤란</td><td>—</td></tr>
+        <tr><td><strong>50mA</strong></td><td><strong>심실세동 발생</strong></td><td><strong>사망 위험 시작</strong></td></tr>
+        <tr><td><strong>100mA</strong></td><td><strong>치사 전류</strong></td><td><strong>확실한 사망</strong></td></tr>
+        <tr><td>수 A</td><td>심한 화상, 조직 파괴</td><td>—</td></tr>
+      </table>
+      <div class="danger">
+        <div class="danger-title">⚠ 반드시 암기</div>
+        심실세동: <strong>50mA 이상</strong><br>
+        치사 전류: <strong>100mA</strong><br>
+        누전차단기 30mA에서 차단 → 심실세동(50mA) 전에 차단하기 위함!
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">인체 저항 특성</div>
+      <table>
+        <tr><th>상태</th><th>인체 저항</th><th>비고</th></tr>
+        <tr><td>건조한 피부</td><td>5,000~10,000Ω</td><td>비교적 안전</td></tr>
+        <tr><td>습윤한 피부</td><td>500~1,000Ω</td><td>위험 증가</td></tr>
+        <tr><td>물에 잠긴 상태</td><td>약 100~300Ω</td><td>매우 위험</td></tr>
+        <tr><td>통전 경로 (손→발)</td><td>가장 위험</td><td>심장 통과</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">안전 전압 기준 (KEC)</div>
+        <div class="f-eq">건조 장소: 50V 이하<br>습윤 장소: 25V 이하</div>
+        <div class="f-note">인체저항×안전전류 기준 설정</div>
+      </div>
+      <div class="tip"><strong>물기 있는 욕실: 220V → 절연변압기(24V/25V) 사용 권장</strong></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">감전 사고 응급처치 순서</div>
+      <div class="step-flow">
+        <div class="step-box">①전원 차단</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">②피해자 분리</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">③의식·호흡 확인</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">④CPR 실시</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">⑤119 이송</div>
+      </div>
+      <div class="danger">
+        <div class="danger-title">⚠ 절대 금지</div>
+        맨손으로 감전자 접촉 금지! → 구조자도 감전<br>
+        절연 장갑·나무 막대기·고무장화로 분리
+      </div>
+      <div class="formula">
+        <div class="f-label">CPR 비율 (심폐소생술)</div>
+        <div class="f-eq">흉부압박 30회 : 인공호흡 2회</div>
+        <div class="f-note">압박 깊이 5~6cm, 분당 100~120회</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">감전 예방 대책 4가지</div>
+      <ul>
+        <li><strong>절연</strong>: 충전부 절연 피복, 절연 장갑 착용, 절연 공구 사용</li>
+        <li><strong>접지</strong>: 기기 외함 접지 → 누전 시 전류를 대지로 방류</li>
+        <li><strong>차단</strong>: 누전차단기 30mA에서 자동 차단</li>
+        <li><strong>격리</strong>: 방호 울타리, 덮개, 출입 금지 표시</li>
+      </ul>
+      <div class="kec">
+        <strong>KEC 감전보호 방법:</strong><br>
+        • 자동차단에 의한 보호 (ELB 설치)<br>
+        • 이중절연 또는 강화절연<br>
+        • 전기적 분리<br>
+        • 특저전압(SELV/PELV)에 의한 보호
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH4 안전 작업 -->
+<div class="sec" id="ch4">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">전기 안전 작업 기준</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">정전 작업 순서 (절대 암기)</div>
+      <div class="step-flow">
+        <div class="step-box">①전원 차단</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">②검전 확인</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">③단락접지</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">④작업</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">⑤접지 제거</div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">⑥투전</div>
+      </div>
+      <div class="danger">
+        <div class="danger-title">⚠ 검전 없이 작업 절대 금지!</div>
+        오통전 시 감전 → 검전기로 반드시 확인<br>
+        단락접지 목적: 오통전·유도전압에 의한 감전 방지
+      </div>
+      <div class="tip"><strong>단락접지 2가지 목적:</strong><br>① 실수로 전원 투입 시 차단기 즉시 동작<br>② 인접 선로 유도전압으로부터 보호</div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">활선 작업 접근 한계 거리</div>
+      <table>
+        <tr><th>공칭전압</th><th>접근 한계 거리</th><th>충전부 최소 이격</th></tr>
+        <tr><td>저압 (1kV 이하)</td><td>접촉 금지</td><td>절연 장갑 착용</td></tr>
+        <tr><td>3.3kV</td><td>0.2m 이상</td><td>—</td></tr>
+        <tr><td>6.6kV</td><td>0.3m 이상</td><td>—</td></tr>
+        <tr><td>22.9kV</td><td>0.6m 이상</td><td>—</td></tr>
+        <tr><td>66kV</td><td>1.0m 이상</td><td>—</td></tr>
+        <tr><td>154kV</td><td>2.0m 이상</td><td>—</td></tr>
+        <tr><td>345kV</td><td>4.0m 이상</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">안전 보호구 종류 및 시험</div>
+      <table>
+        <tr><th>보호구</th><th>사용 전압</th><th>정기 시험 주기</th></tr>
+        <tr><td>절연 안전모</td><td>7,000V 이하</td><td>6개월마다</td></tr>
+        <tr><td>절연 장갑</td><td>7,000V 이하</td><td>6개월마다</td></tr>
+        <tr><td>절연 장화</td><td>7,000V 이하</td><td>6개월마다</td></tr>
+        <tr><td>절연 안전대</td><td>고소 작업</td><td>1년마다</td></tr>
+        <tr><td>보호 안경</td><td>—</td><td>이상 시</td></tr>
+      </table>
+      <div class="danger">
+        <div class="danger-title">⚠ 보호구 정기 시험 6개월!</div>
+        절연 보호구(장갑·안전모·장화): <strong>6개월마다</strong> 내전압 시험<br>
+        합격 기준: AC 3,000V로 1분간 → 이상 없을 것
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">전기 작업 안전 수칙</div>
+      <ul>
+        <li>단독 작업 금지 → 반드시 2인 이상</li>
+        <li>작업 전 관계자 외 출입 금지 표시</li>
+        <li>고압·특고압: 활선 접근 금지 표시</li>
+        <li>비 오는 날 옥외 활선작업 금지</li>
+        <li>전선 절단 시: 부하측 → 전원측 순서</li>
+        <li>전선 연결 시: 전원측 → 부하측 순서</li>
+        <li>퓨즈 교체: 반드시 전원 차단 후</li>
+      </ul>
+      <div class="kec">
+        <strong>잠금 표찰(LOTO):</strong><br>
+        Lock-Out Tag-Out: 스위치에 잠금 + 작업 중 표찰<br>
+        다른 사람이 임의로 전원 투입 방지
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH5 방폭 -->
+<div class="sec" id="ch5">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">방폭 전기 설비</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">방폭 구조 종류 완전 정리</div>
+      <table>
+        <tr><th>방폭 구조</th><th>기호</th><th>원리</th><th>특징</th></tr>
+        <tr><td>내압 방폭</td><td>d</td><td>폭발 시 외부 전파 방지</td><td>견고한 용기</td></tr>
+        <tr><td>압력 방폭</td><td>p</td><td>내부 가압(청정공기)</td><td>양압 유지</td></tr>
+        <tr><td>유입 방폭</td><td>o</td><td>절연유 속에 침지</td><td>변압기형</td></tr>
+        <tr><td>안전증 방폭</td><td>e</td><td>안전도 증가</td><td>불꽃 없는 기기</td></tr>
+        <tr><td>본질안전 방폭</td><td>ia/ib</td><td>에너지 최소화</td><td>가장 안전</td></tr>
+        <tr><td>비점화 방폭</td><td>n</td><td>정상운전 중 점화 안 함</td><td>Zone 2</td></tr>
+        <tr><td>몰드 방폭</td><td>m</td><td>수지로 봉입</td><td>소형 기기</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">위험 장소 구분</div>
+      <table>
+        <tr><th>Zone</th><th>위험 빈도</th><th>사용 가능 방폭</th></tr>
+        <tr><td>Zone 0</td><td>폭발성 분위기 항상 존재</td><td>ia (본질안전만)</td></tr>
+        <tr><td>Zone 1</td><td>정상 운전 중 가끔 존재</td><td>d, e, ia, ib, o, p</td></tr>
+        <tr><td>Zone 2</td><td>이상 시에만 존재</td><td>모든 방폭 + n형</td></tr>
+      </table>
+      <div class="tip"><strong>가장 안전한 방폭 = 본질안전(ia)</strong><br>에너지 자체를 최소화 → 점화원이 될 수 없는 수준</div>
+      <div class="formula">
+        <div class="f-label">방폭 장소 예시</div>
+        <div class="f-eq">주유소·화학공장·페인트 공장·탄광</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH6 수전 설비 -->
+<div class="sec" id="ch6">
+  <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">수전 설비 구성</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">고압 수전 설비 구성 순서</div>
+      <div class="step-flow" style="flex-direction:column;align-items:flex-start;gap:4px;">
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">인입선(한전)</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">특고압 or 고압</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">PF(전력퓨즈)</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">단락 보호</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">DS(단로기)</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">무부하 개폐</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">MOF(계기용 변성기)</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">전력 계측</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">CB(차단기)</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">과부하·단락 차단</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">변압기</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">전압 변환</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><div class="step-box">저압 배전반</div><div class="step-arrow">→</div><div style="font-size:12px;color:var(--text2);">부하 분배</div></div>
+      </div>
+      <div class="danger">
+        <div class="danger-title">⚠ 단로기(DS) 핵심</div>
+        <strong>무부하 상태에서만 개폐 가능!</strong><br>부하 상태 개방 → 아크 발생 → 사고
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">계기용 변성기 (MOF·CT·PT)</div>
+      <table>
+        <tr><th>기기</th><th>명칭</th><th>용도</th><th>주의사항</th></tr>
+        <tr><td>CT</td><td>변류기</td><td>대전류 → 5A</td><td>2차 개방 절대 금지</td></tr>
+        <tr><td>PT</td><td>계기용변압기</td><td>고전압 → 110V</td><td>2차 단락 절대 금지</td></tr>
+        <tr><td>MOF</td><td>계기용변성기</td><td>CT+PT 복합</td><td>전력량 계량용</td></tr>
+      </table>
+      <div class="danger">
+        <div class="danger-title">⚠ CT 2차 개방 절대 금지!</div>
+        CT 2차 개방 → 철심 자속 급증 → 고전압 발생 → 사망
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">수전 설비 용량 산정</div>
+      <div class="formula">
+        <div class="f-label">변압기 용량 계산</div>
+        <div class="f-eq">Tr용량 = 합계 부하용량 × 수용률 / 역률 [kVA]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">역률 개선 콘덴서 용량</div>
+        <div class="f-eq">Qc = P(tanθ₁ - tanθ₂) [kVar]</div>
+        <div class="f-note">P: 유효전력, θ₁: 개선 전 위상각, θ₂: 개선 후</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">전력 계통 용어</div>
+      <ul>
+        <li><strong>수용률</strong>: 최대 수요전력 / 설비 용량 × 100%</li>
+        <li><strong>부하율</strong>: 평균 전력 / 최대 전력 × 100%</li>
+        <tr><td></td></tr>
+        <li><strong>부등률</strong>: 각 최대전력 합 / 합성최대전력 (≥1)</li>
+        <li><strong>역률 개선</strong>: 콘덴서 병렬 접속 → 무효전력 감소</li>
+        <li><strong>역률 개선 효과</strong>: 손실 감소, 전압 향상, 설비 용량 여유</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CH7 피뢰 설비 -->
+<div class="sec" id="ch7">
+  <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">피뢰 설비</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">피뢰침 시설 기준</div>
+      <div class="formula">
+        <div class="f-label">피뢰침 보호각</div>
+        <div class="f-eq">60° 이하 (수직에서)</div>
+        <div class="f-note">피뢰침 선단에서 60°각도 내가 보호 범위</div>
+      </div>
+      <table>
+        <tr><th>항목</th><th>기준</th></tr>
+        <tr><td>설치 대상</td><td>높이 20m 이상 건물</td></tr>
+        <tr><td>피뢰침 접지</td><td><strong>제1종 접지 (10Ω 이하)</strong></td></tr>
+        <tr><td>피뢰침 재료</td><td>동봉 또는 동피복 강봉</td></tr>
+        <tr><td>인하 도선 굵기</td><td>50mm² 이상</td></tr>
+        <tr><td>매설 접지선</td><td>연동 연선 6mm² 이상</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">피뢰기 (LA)</div>
+      <ul>
+        <li>설치 목적: 낙뢰·개폐 서지로부터 기기 보호</li>
+        <li>설치 장소: 변전소 인입구, 변압기 근처</li>
+        <li>동작: 서지 전압 → 방전 → 대지로 방류</li>
+        <li>속류 차단: 방전 후 속류(상용 주파) 자동 차단</li>
+        <li>접지: <strong>제1종 접지 (10Ω 이하)</strong></li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">피뢰기 제한전압</div>
+        <div class="f-eq">기기 절연강도 > 피뢰기 제한전압</div>
+        <div class="f-note">보호 협조 조건</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH8 신재생에너지 (2025 신출제) -->
+<div class="sec" id="ch8">
+  <div class="sec-head"><span class="sec-num">08</span><span class="sec-title">신재생에너지 설비 (2025년 강화 출제)</span><span class="new">2025 신출제</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">태양광 발전 시스템</div>
+      <ul>
+        <li><strong>태양전지(모듈)</strong>: 태양빛 → 직류 전기 (광기전력 효과)</li>
+        <li><strong>인버터(PCS)</strong>: DC → AC 변환 (계통 연계)</li>
+        <li><strong>접속함</strong>: 모듈 직렬·병렬 연결</li>
+        <li><strong>MPPT</strong>: 최대전력점 추종 제어</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">태양광 시스템 출력</div>
+        <div class="f-eq">P = 일사강도 × 모듈효율 × 면적 [W]</div>
+      </div>
+      <div class="kec">
+        <strong>KEC 태양광 설비 기준:</strong><br>
+        • 모듈 접지: D종 접지<br>
+        • 인버터 보호: 과전압·과전류 보호<br>
+        • 계통 연계: 단독운전 방지 기능 필수<br>
+        • 접속함: 역류방지 다이오드 설치
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">풍력 발전 시스템</div>
+      <ul>
+        <li><strong>수평축</strong> (HAWT): 가장 일반적, 효율 높음</li>
+        <li><strong>수직축</strong> (VAWT): 바람 방향 무관</li>
+        <li>베츠 한계: 이론 최대 효율 <strong>59.3%</strong></li>
+        <li>실제 효율: 40~50%</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">풍력 출력</div>
+        <div class="f-eq">P = ½ρAv³ × Cp [W]</div>
+        <div class="f-note">ρ: 공기밀도, A: 단면적, v: 풍속, Cp: 출력계수</div>
+      </div>
+      <div class="tip"><strong>풍속 2배 → 출력 8배 (3승에 비례)</strong></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">ESS (에너지저장시스템)</div>
+      <ul>
+        <li>구성: 배터리(리튬이온) + PCS + BMS</li>
+        <li>BMS: 배터리 관리 시스템 (과충전·과방전 보호)</li>
+        <li>PCS: 전력변환장치 (AC↔DC)</li>
+        <li>용도: 피크 저감, 주파수 조정, 신재생 연계</li>
+        <li>화재 위험: 리튬이온 열폭주 주의</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">전기자동차(EV) 충전</div>
+      <table>
+        <tr><th>충전 방식</th><th>전압</th><th>속도</th></tr>
+        <tr><td>완속 충전(AC)</td><td>단상 220V</td><td>6~8시간</td></tr>
+        <tr><td>준급속(AC 3상)</td><td>3상 380V</td><td>1~3시간</td></tr>
+        <tr><td>급속 충전(DC)</td><td>DC 200~500V</td><td>30분~1시간</td></tr>
+      </table>
+      <div class="kec">
+        <strong>KEC EV 충전설비:</strong><br>
+        • 누전차단기: 30mA 이하 필수<br>
+        • 접지: TN 또는 TT 계통<br>
+        • 충전 케이블: IP44 이상 방수
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 총정리 -->
+<div class="sec" id="summary">
+  <div class="sec-head"><span class="sec-num">📌</span><span class="sec-title">법규·안전 최종 핵심 수치 완전 총정리</span></div>
+  <div style="background:var(--s2);border:1px solid rgba(188,140,255,0.3);border-radius:12px;padding:20px;">
+    <table>
+      <tr><th>항목</th><th>핵심 수치·내용</th><th>중요도</th></tr>
+      <tr><td>저압 기준 AC</td><td>1,000V 이하 (KEC)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>저압 기준 DC</td><td>1,500V 이하 (KEC)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>심실세동 전류</td><td>50mA 이상</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>치사 전류</td><td>100mA</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>누전차단기</td><td>30mA, 0.03초</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>도로횡단 저압</td><td>5m 이상</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>도로횡단 고압</td><td>6m 이상</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>철도횡단</td><td>6.5m 이상 (전압 무관)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>정전작업 순서</td><td>차단→검전→단락접지→작업</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>단로기(DS)</td><td>무부하 시만 개폐</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>보호구 시험 주기</td><td>6개월마다</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>피뢰침 접지</td><td>제1종 (10Ω 이하)</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>피뢰침 설치 대상</td><td>높이 20m 이상</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>CPR 비율</td><td>30:2 (압박:호흡)</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>안전 전압 (건조)</td><td>50V 이하</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>안전 전압 (습윤)</td><td>25V 이하</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>CT 2차측</td><td>개방 절대 금지!</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>본질안전 방폭</td><td>가장 안전 (ia형)</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>태양광 단독운전</td><td>방지 기능 필수</td><td><span class="new">2025 신출제</span></td></tr>
+      <tr><td>베츠 한계</td><td>풍력 이론 최대 효율 59.3%</td><td><span class="new">2025 신출제</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+<script>function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}</script>
+</body>
+</html>

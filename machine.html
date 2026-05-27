@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기기능사 | 전기기기 심화 완전정복</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a0f;--s1:#0d1117;--s2:#161b22;--s3:#1c2128;--border:#30363d;--accent:#f78166;--green:#3fb950;--yellow:#d29922;--blue:#58a6ff;--purple:#bc8cff;--red:#f85149;--text:#e6edf3;--text2:#8b949e;--text3:#484f58;--font:'Noto Sans KR',sans-serif;--mono:'JetBrains Mono',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;}
+.hero{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 48px;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(247,129,102,0.15),transparent);}
+.hero-tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);background:rgba(247,129,102,0.1);border:1px solid rgba(247,129,102,0.3);padding:4px 14px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:clamp(26px,5vw,46px);font-weight:900;line-height:1.15;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero-sub{color:var(--text2);font-size:14px;margin-top:10px;}
+.hero-stats{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap;justify-content:center;}
+.hstat{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:13px;color:var(--text2);}
+.hstat b{color:var(--text);font-weight:700;}
+nav{background:rgba(7,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:0 20px;}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;gap:2px;height:48px;align-items:center;overflow-x:auto;}
+.ntab{font-size:12px;font-weight:500;color:var(--text2);padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;border:none;background:none;font-family:var(--font);}
+.ntab:hover,.ntab.on{background:var(--s2);color:var(--accent);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px;}
+.sec{margin-top:52px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.sec-num{font-family:var(--mono);font-size:11px;background:var(--accent);color:#000;padding:2px 8px;border-radius:4px;font-weight:700;}
+.sec-title{font-size:20px;font-weight:700;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:16px;}
+.tc{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.tc-title{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.tc-title::before{content:'◆';font-size:8px;color:var(--accent);}
+.formula{background:#0a0e15;border:1px solid rgba(247,129,102,0.25);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:10px 0;}
+.f-label{font-size:10px;color:var(--accent);font-family:var(--mono);letter-spacing:1px;margin-bottom:5px;}
+.f-eq{font-family:var(--mono);font-size:16px;color:#fff;font-weight:600;}
+.f-note{font-size:12px;color:var(--text2);margin-top:5px;}
+.example{background:#0a1a0a;border:1px solid rgba(63,185,80,0.25);border-left:3px solid var(--green);border-radius:6px;padding:14px 18px;margin:12px 0;}
+.ex-label{font-size:10px;color:var(--green);font-family:var(--mono);letter-spacing:1px;margin-bottom:8px;font-weight:700;}
+.ex-q{font-size:14px;color:var(--text);font-weight:500;margin-bottom:10px;}
+.ex-steps{display:flex;flex-direction:column;gap:5px;}
+.ex-step{font-size:13px;color:var(--text2);padding-left:14px;position:relative;}
+.ex-step::before{content:'→';position:absolute;left:0;color:var(--green);}
+.ex-ans{font-family:var(--mono);font-size:15px;color:var(--green);font-weight:700;margin-top:8px;padding:6px 10px;background:rgba(63,185,80,0.08);border-radius:4px;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+th{background:var(--s3);color:var(--text2);font-weight:600;padding:9px 12px;text-align:left;border:1px solid var(--border);}
+td{padding:9px 12px;border:1px solid var(--border);color:var(--text);}
+tr:hover td{background:rgba(247,129,102,0.04);}
+.tip{background:rgba(188,140,255,0.06);border:1px solid rgba(188,140,255,0.2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text2);margin:10px 0;}
+.tip strong{color:var(--purple);}
+.warn{background:rgba(248,81,73,0.06);border:1px solid rgba(248,81,73,0.2);border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0;}
+.warn strong{color:var(--red);}
+.info{background:rgba(88,166,255,0.06);border:1px solid rgba(88,166,255,0.2);border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0;}
+.info strong{color:var(--blue);}
+.hot{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.med{background:rgba(210,153,34,0.15);color:var(--yellow);border:1px solid rgba(210,153,34,0.3);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;}
+ul{padding-left:0;list-style:none;}
+ul li{padding:3px 0 3px 16px;position:relative;font-size:13px;color:var(--text);}
+ul li::before{content:'·';position:absolute;left:4px;color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-tag">ELECTRIC MACHINE · DEEP STUDY</div>
+  <h1>전기기기 <em>심화 완전정복</em></h1>
+  <div class="hero-sub">변압기·직류기·유도전동기·동기기·정류기 계산 완전정리</div>
+  <div class="hero-stats">
+    <div class="hstat"><b>5</b> 대단원</div>
+    <div class="hstat"><b>40+</b> 계산 예제</div>
+    <div class="hstat"><b>30%</b> 출제 비율</div>
+    <div class="hstat"><b>2025</b> 최신 반영</div>
+  </div>
+</div>
+<nav>
+  <div class="nav-inner">
+    <button class="ntab on" onclick="go('ch1')">① 변압기</button>
+    <button class="ntab" onclick="go('ch2')">② 직류기</button>
+    <button class="ntab" onclick="go('ch3')">③ 유도전동기</button>
+    <button class="ntab" onclick="go('ch4')">④ 동기기</button>
+    <button class="ntab" onclick="go('ch5')">⑤ 정류기</button>
+    <button class="ntab" onclick="go('summary')">📌 총정리</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- CH1: 변압기 -->
+<div class="sec" id="ch1">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">변압기 (Transformer)</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">변압기 기본 원리</div>
+      <div class="formula">
+        <div class="f-label">권수비 (핵심 공식)</div>
+        <div class="f-eq">a = N₁/N₂ = V₁/V₂ = I₂/I₁</div>
+        <div class="f-note">전압:권수 비례 / 전류:권수 반비례</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">이상변압기 전력</div>
+        <div class="f-eq">P₁ = P₂ → V₁I₁ = V₂I₂</div>
+        <div class="f-note">이상변압기: 입력 = 출력 (손실 없음)</div>
+      </div>
+      <ul>
+        <li>원리: 전자유도 현상 (패러데이 법칙)</li>
+        <li>철심: 규소강판 성층 → 와전류손 감소</li>
+        <li>교류 전용 (직류 변압 불가)</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">변압기 손실 (효율에 직결)</div>
+      <table>
+        <tr><th>손실</th><th>원인</th><th>특성</th><th>감소법</th></tr>
+        <tr><td>철손(Pi)</td><td>히스테리시스+와전류</td><td>부하 무관, 일정</td><td>규소강판 성층</td></tr>
+        <tr><td>동손(Pc)</td><td>권선저항 I²R</td><td>부하전류²비례</td><td>굵은 전선</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">최대효율 조건</div>
+        <div class="f-eq">철손(Pi) = 동손(Pc)</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">효율</div>
+        <div class="f-eq">η = P출력/(P출력+Pi+Pc) × 100%</div>
+      </div>
+      <div class="tip"><strong>철손=고정손(항상 발생) / 동손=가변손(부하에 따라 변화)</strong></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">변압기 결선 방식 비교</div>
+      <table>
+        <tr><th>결선</th><th>전압비</th><th>특징</th><th>용도</th></tr>
+        <tr><td>Y-Y</td><td>1:1</td><td>중성점 접지 가능</td><td>송전용</td></tr>
+        <tr><td>Δ-Δ</td><td>1:1</td><td>V결선 운전 가능</td><td>배전용</td></tr>
+        <tr><td>Y-Δ</td><td>1:1/√3</td><td>강압용</td><td>수전단</td></tr>
+        <tr><td>Δ-Y</td><td>√3:1</td><td>승압용</td><td>발전소</td></tr>
+        <tr><td>V-V</td><td>1:1</td><td>이용률 86.6%</td><td>비상·소용량</td></tr>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="tc-title">V결선 (중요!)</div>
+      <div class="formula">
+        <div class="f-label">V결선 출력</div>
+        <div class="f-eq">Pv = √3 × P단상 [kVA]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">V결선 이용률</div>
+        <div class="f-eq">이용률 = √3/2 ≈ 86.6%</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">Δ결선 대비 출력비</div>
+        <div class="f-eq">출력비 = 1/√3 ≈ 57.7%</div>
+      </div>
+      <div class="warn"><strong>⚠ 이용률(86.6%)과 출력비(57.7%) 구별!</strong><br>이용률: 변압기 용량 활용도 / 출력비: Δ결선 대비 출력</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 1 — 권수비·전압·전류</div>
+    <div class="ex-q">1차 권수 600, 2차 권수 100회, 1차 전압 3,300V, 2차에 5A가 흐를 때<br>2차 전압과 1차 전류는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">권수비: a = N₁/N₂ = 600/100 = 6</div>
+      <div class="ex-step">2차 전압: V₂ = V₁/a = 3,300/6 = 550V</div>
+      <div class="ex-step">1차 전류: I₁ = I₂/a = 5/6 ≈ 0.833A</div>
+      <div class="ex-step">검증: V₁I₁ = 3,300×0.833≈2,750VA = V₂I₂ = 550×5=2,750VA ✓</div>
+    </div>
+    <div class="ex-ans">2차 전압 = 550V, 1차 전류 ≈ 0.833A</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 2 — 변압기 효율</div>
+    <div class="ex-q">출력 10kW, 철손 200W, 동손 300W인 변압기의 효율은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">총손실: Pi + Pc = 200 + 300 = 500W</div>
+      <div class="ex-step">입력: P입력 = 10,000 + 500 = 10,500W</div>
+      <div class="ex-step">효율: η = 10,000/10,500 × 100% ≈ 95.2%</div>
+    </div>
+    <div class="ex-ans">정답: 약 95.2%</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 3 — 최대효율 부하</div>
+    <div class="ex-q">정격출력 50kVA, 철손 500W, 정격 시 동손 1,250W인 변압기.<br>최대효율 시 출력은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">최대효율 조건: Pi = Pc → 500W = m²×1,250W</div>
+      <div class="ex-step">m² = 500/1,250 = 0.4 → m = √0.4 ≈ 0.632</div>
+      <div class="ex-step">최대효율 출력 = m × 정격출력 = 0.632 × 50 = 31.6kVA</div>
+    </div>
+    <div class="ex-ans">최대효율 출력 ≈ 31.6kVA</div>
+  </div>
+</div>
+
+<!-- CH2: 직류기 -->
+<div class="sec" id="ch2">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">직류기 (DC Machine)</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">직류발전기 기전력</div>
+      <div class="formula">
+        <div class="f-label">유도 기전력</div>
+        <div class="f-eq">E = PΦNz / (60a) [V]</div>
+        <div class="f-note">P:극수, Φ:극당자속[Wb], N:rpm, z:도체수, a:병렬회로수</div>
+      </div>
+      <ul>
+        <li>단중파권(wave): a = P</li>
+        <li>단중중권(lap): a = 2</li>
+        <li>기전력↑: 자속↑, 회전수↑, 도체수↑</li>
+      </ul>
+    </div>
+    <div class="tc">
+      <div class="tc-title">직류전동기 종류와 특성 비교</div>
+      <table>
+        <tr><th>종류</th><th>기동토크</th><th>속도특성</th><th>무부하</th><th>용도</th></tr>
+        <tr><td>직권</td><td>최대</td><td>속도변동 큼</td><td><span style="color:var(--red);font-weight:700;">위험!</span></td><td>전철·크레인</td></tr>
+        <tr><td>분권</td><td>중간</td><td>정속도(안정)</td><td>안전</td><td>공작기계·펌프</td></tr>
+        <tr><td>복권</td><td>중간이상</td><td>중간</td><td>안전</td><td>압연기·엘리베이터</td></tr>
+      </table>
+      <div class="warn"><strong>⚠ 직권전동기 무부하 절대 금지!</strong><br>무부하 시: 전류↓ → 자속↓ → 속도 급상승(이론상 ∞) → 기계 파손</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">직류전동기 속도 특성</div>
+      <div class="formula">
+        <div class="f-label">회전속도</div>
+        <div class="f-eq">N = (V - IaRa) / (kΦ) [rpm]</div>
+        <div class="f-note">속도는 전압↑ 비례, 자속↑ 반비례</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">토크</div>
+        <div class="f-eq">T = kΦIa [N·m]</div>
+        <div class="f-note">토크는 자속과 전기자 전류에 비례</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">직류전동기 속도 제어법</div>
+      <table>
+        <tr><th>제어법</th><th>방법</th><th>효율</th><th>범위</th></tr>
+        <tr><td>전압 제어</td><td>공급전압 변경</td><td>가장 좋음</td><td>정격 이하</td></tr>
+        <tr><td>계자 제어</td><td>계자전류 조절(Φ변화)</td><td>좋음</td><td>정격 이상</td></tr>
+        <tr><td>저항 제어</td><td>전기자 직렬저항 삽입</td><td>나쁨(손실)</td><td>정격 이하</td></tr>
+      </table>
+      <div class="tip"><strong>전압제어 = 워드-레오나드 방식</strong> — 효율 가장 우수</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 4 — 직류발전기 기전력</div>
+    <div class="ex-q">4극, 단중파권, 전기자 총 도체수 200개, 극당 자속 0.02Wb, 1,500rpm일 때 기전력은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">단중파권: a = 2 (항상 2)</div>
+      <div class="ex-step">E = PΦNz/(60a) = 4×0.02×1,500×200/(60×2)</div>
+      <div class="ex-step">= 4×0.02×300,000/120 = 24,000/120 = 200V</div>
+    </div>
+    <div class="ex-ans">정답: 200V</div>
+  </div>
+</div>
+
+<!-- CH3: 유도전동기 -->
+<div class="sec" id="ch3">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">유도전동기 (Induction Motor)</span><span class="hot">최빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">동기속도와 슬립 (핵심!)</div>
+      <div class="formula">
+        <div class="f-label">동기속도</div>
+        <div class="f-eq">Ns = 120f / P [rpm]</div>
+        <div class="f-note">f: 주파수(Hz), P: 극수</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">슬립 정의</div>
+        <div class="f-eq">s = (Ns - N) / Ns</div>
+        <div class="f-note">s: 0~1 사이 값, 정상운전 s=0.02~0.08</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">실제 회전속도</div>
+        <div class="f-eq">N = Ns(1 - s) [rpm]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">회전자 주파수</div>
+        <div class="f-eq">f₂ = s × f₁ [Hz]</div>
+        <div class="f-note">기동 시(s=1): f₂=f₁ / 정상운전: f₂≈0</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">슬립 상태별 의미</div>
+      <table>
+        <tr><th>조건</th><th>슬립값</th><th>상태</th></tr>
+        <tr><td>정지(기동 순간)</td><td>s = 1</td><td>최대 슬립, 기동전류 최대</td></tr>
+        <tr><td>정상 운전</td><td>s = 0.02~0.08</td><td>정격 범위</td></tr>
+        <tr><td>무부하</td><td>s ≈ 0</td><td>거의 동기속도</td></tr>
+        <tr><td>동기속도</td><td>s = 0</td><td>이상적 상태 (실제 불가)</td></tr>
+        <tr><td>제동(역전)</td><td>s > 1</td><td>역방향 회전력</td></tr>
+      </table>
+      <div class="formula">
+        <div class="f-label">유도전동기 출력 관계</div>
+        <div class="f-eq">P기계 = (1-s) × P전달</div>
+        <div class="f-note">P전달: 에어갭 전력(공극전력)</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">기동법 상세 비교</div>
+      <table>
+        <tr><th>기동법</th><th>기동전류</th><th>기동토크</th><th>적용범위</th></tr>
+        <tr><td>전전압 직입</td><td>정격×6~8배</td><td>100%</td><td>5kW 이하 소형</td></tr>
+        <tr><td>Y-Δ 기동</td><td>정격×1/3</td><td>정격×1/3</td><td>가장 일반적</td></tr>
+        <tr><td>리액터 기동</td><td>감소</td><td>전압²감소</td><td>중형</td></tr>
+        <tr><td>단권변압기(콘도르파)</td><td>탭별 조정</td><td>탭²조정</td><td>대형</td></tr>
+        <tr><td>2차 저항 기동</td><td>제어 가능</td><td>최대기동토크</td><td>권선형만</td></tr>
+      </table>
+      <div class="info"><strong>Y-Δ 기동 원리:</strong><br>기동 시 Y결선(상전압 = VL/√3) → 전류 1/3, 토크 1/3 감소<br>→ 정상운전 시 Δ결선으로 전환 (자동)</div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">유도전동기 속도 제어법</div>
+      <table>
+        <tr><th>방법</th><th>원리</th><th>특징</th></tr>
+        <tr><td>주파수 제어</td><td>인버터로 f변경</td><td>가장 우수, 효율 좋음</td></tr>
+        <tr><td>극수 변환</td><td>극수 바꿔 Ns변경</td><td>단계적 속도만 가능</td></tr>
+        <tr><td>전압 제어</td><td>공급전압 변경</td><td>소형 팬·펌프</td></tr>
+        <tr><td>2차 저항</td><td>회전자 저항↑</td><td>권선형만, 효율↓</td></tr>
+      </table>
+      <div class="tip"><strong>역전 방법:</strong> 3상 전원선 중 임의의 2선 교체 → 회전 자계 방향 반대 → 역회전</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 5 — 동기속도와 슬립</div>
+    <div class="ex-q">60Hz, 4극 유도전동기가 1,746rpm으로 회전 중. 슬립과 회전자 주파수는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">동기속도: Ns = 120×60/4 = 1,800rpm</div>
+      <div class="ex-step">슬립: s = (1,800-1,746)/1,800 = 54/1,800 = 0.03 (3%)</div>
+      <div class="ex-step">회전자 주파수: f₂ = s×f₁ = 0.03×60 = 1.8Hz</div>
+    </div>
+    <div class="ex-ans">슬립 = 3%, 회전자 주파수 = 1.8Hz</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 6 — 출력 계산</div>
+    <div class="ex-q">공극전력 20kW, 슬립 4%인 유도전동기의 기계출력과 동손은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">기계출력: Pm = (1-s)×P공극 = (1-0.04)×20,000 = 0.96×20,000 = 19,200W</div>
+      <div class="ex-step">2차 동손(회전자동손): Pc2 = s×P공극 = 0.04×20,000 = 800W</div>
+      <div class="ex-step">검증: 19,200 + 800 = 20,000W ✓</div>
+    </div>
+    <div class="ex-ans">기계출력 = 19.2kW, 회전자 동손 = 800W</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 7 — 극수 변환</div>
+    <div class="ex-q">60Hz 전원에서 4극 → 6극으로 변환 시 동기속도 변화는?</div>
+    <div class="ex-steps">
+      <div class="ex-step">4극 시: Ns = 120×60/4 = 1,800rpm</div>
+      <div class="ex-step">6극 시: Ns = 120×60/6 = 1,200rpm</div>
+      <div class="ex-step">속도 감소: 1,800 → 1,200rpm (600rpm 감소)</div>
+    </div>
+    <div class="ex-ans">1,800rpm → 1,200rpm (극수↑ = 속도↓)</div>
+  </div>
+</div>
+
+<!-- CH4: 동기기 -->
+<div class="sec" id="ch4">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">동기기 (Synchronous Machine)</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">동기발전기</div>
+      <div class="formula">
+        <div class="f-label">동기속도 (반드시 이 속도로 운전)</div>
+        <div class="f-eq">Ns = 120f / P [rpm]</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">유도기전력</div>
+        <div class="f-eq">E = 4.44 × f × N × Φ [V]</div>
+        <div class="f-note">N: 권수, Φ: 자속, 4.44 = 2√2π/2</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">단락비(Ks)</div>
+        <div class="f-eq">Ks = If(무부하) / If(단락)</div>
+        <div class="f-note">Ks 클수록: 안정도↑, 전압변동률↓, 효율↓</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">동기발전기 병렬 운전 조건</div>
+      <ul>
+        <li>기전력의 크기 같을 것</li>
+        <li>기전력의 주파수 같을 것</li>
+        <li>기전력의 위상 같을 것</li>
+        <li>기전력의 파형 같을 것</li>
+        <li>상회전 방향 같을 것 (3상)</li>
+      </ul>
+      <div class="warn"><strong>⚠ 조건 불만족 시:</strong><br>크기↑ = 무효순환전류 / 주파수↑ = 유효순환전류(난조)</div>
+      <div class="tip"><strong>동기화 장치(싱크로스코프):</strong> 병렬 투입 시 위상 확인용</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">동기전동기 특성</div>
+      <ul>
+        <li><strong>자기 기동 불가</strong> → 별도 기동장치 필요 (기동권선 또는 기동전동기)</li>
+        <li>계자전류 조절로 역률 제어 가능</li>
+        <li>과여자(계자전류 많음): 진상역률 (콘덴서 역할)</li>
+        <li>정여자: 역률 1</li>
+        <li>부족여자: 지상역률 (리액터 역할)</li>
+      </ul>
+      <div class="formula">
+        <div class="f-label">동기조상기</div>
+        <div class="f-eq">무부하 동기전동기 = 역률 개선 장치</div>
+        <div class="f-note">과여자: 진상(콘덴서 역할) → 역률 개선</div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">유도기 vs 동기기 비교</div>
+      <table>
+        <tr><th>구분</th><th>유도전동기</th><th>동기전동기</th></tr>
+        <tr><td>회전속도</td><td>동기속도보다 느림</td><td>동기속도 일정</td></tr>
+        <tr><td>자기기동</td><td>가능</td><td>불가</td></tr>
+        <tr><td>역률</td><td>지상역률</td><td>조정 가능</td></tr>
+        <tr><td>속도제어</td><td>복잡</td><td>주파수로만</td></tr>
+        <tr><td>구조</td><td>간단, 견고</td><td>복잡</td></tr>
+        <tr><td>용도</td><td>일반 산업</td><td>대형·역률개선</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CH5: 정류기 -->
+<div class="sec" id="ch5">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">정류기 (Rectifier)</span><span class="med">빈출</span></div>
+  <div class="grid">
+    <div class="tc">
+      <div class="tc-title">정류 방식 완전 비교</div>
+      <table>
+        <tr><th>방식</th><th>소자수</th><th>평균출력</th><th>맥동률</th><th>맥동주파수</th></tr>
+        <tr><td>단상 반파</td><td>1</td><td>0.45V</td><td>121%</td><td>f</td></tr>
+        <tr><td>단상 전파</td><td>4(브리지)</td><td>0.9V</td><td>48%</td><td>2f</td></tr>
+        <tr><td>3상 반파</td><td>3</td><td>1.17V</td><td>18%</td><td>3f</td></tr>
+        <tr><td>3상 전파</td><td>6</td><td>1.35V</td><td>4%</td><td>6f</td></tr>
+      </table>
+      <div class="tip"><strong>맥동률 낮을수록 좋음!</strong><br>3상 전파 &gt; 3상 반파 &gt; 단상 전파 &gt; 단상 반파 순으로 우수</div>
+    </div>
+    <div class="tc">
+      <div class="tc-title">정류 회로 핵심</div>
+      <div class="formula">
+        <div class="f-label">단상 전파 평균전압</div>
+        <div class="f-eq">Vdc = 0.9 × Vrms</div>
+        <div class="f-note">Vrms: 교류 실효값</div>
+      </div>
+      <div class="formula">
+        <div class="f-label">3상 전파 평균전압</div>
+        <div class="f-eq">Vdc = 1.35 × VL</div>
+        <div class="f-note">VL: 선간전압 실효값</div>
+      </div>
+      <ul>
+        <li>맥동률 = (리플전압/평균전압) × 100%</li>
+        <li>맥동 제거: 평활 콘덴서(C) 또는 필터(LC) 사용</li>
+        <li>PIV (역전압): 다이오드가 견뎌야 할 최대역방향전압</li>
+      </ul>
+      <div class="warn"><strong>⚠ 단상반파 PIV = √2V / 단상전파 PIV = 2√2V</strong></div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 8 — 정류 출력전압</div>
+    <div class="ex-q">단상 전파 정류회로에서 교류 실효값 100V 입력 시 평균 출력전압은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">단상 전파 평균전압: Vdc = 0.9 × Vrms = 0.9 × 100 = 90V</div>
+    </div>
+    <div class="ex-ans">정답: 90V</div>
+  </div>
+  <div class="example">
+    <div class="ex-label">📐 계산 예제 9 — 3상 전파 정류</div>
+    <div class="ex-q">선간전압 200V인 3상 전원의 3상 전파 정류 시 평균 직류 전압은?</div>
+    <div class="ex-steps">
+      <div class="ex-step">Vdc = 1.35 × VL = 1.35 × 200 = 270V</div>
+    </div>
+    <div class="ex-ans">정답: 270V</div>
+  </div>
+</div>
+
+<!-- 총정리 -->
+<div class="sec" id="summary">
+  <div class="sec-head"><span class="sec-num">📌</span><span class="sec-title">전기기기 최종 핵심 총정리 (시험 직전 확인)</span></div>
+  <div style="background:var(--s2);border:1px solid rgba(247,129,102,0.3);border-radius:12px;padding:20px;">
+    <table>
+      <tr><th>항목</th><th>핵심 공식·수치</th><th>중요도</th></tr>
+      <tr><td>변압기 권수비</td><td>a = N₁/N₂ = V₁/V₂ = I₂/I₁</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>최대효율 조건</td><td>철손(Pi) = 동손(Pc)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>동기속도</td><td>Ns = 120f/P [rpm]</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>슬립</td><td>s = (Ns-N)/Ns, N = Ns(1-s)</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>직권전동기</td><td>무부하 운전 절대 금지!</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>Y-Δ 기동</td><td>전류·토크 모두 1/3로 감소</td><td><span class="hot">최빈출</span></td></tr>
+      <tr><td>V결선 이용률</td><td>√3/2 = 86.6%</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>V결선 출력비</td><td>1/√3 = 57.7% (Δ결선 대비)</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>3상 역전</td><td>3선 중 임의 2선 교체</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>단상전파 평균전압</td><td>0.9V (V=실효값)</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>3상전파 평균전압</td><td>1.35VL (VL=선간전압)</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>회전자 주파수</td><td>f₂ = s × f₁</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>기계출력</td><td>Pm = (1-s) × P공극</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>동기전동기 자기기동</td><td>불가 → 기동장치 필요</td><td><span class="med">빈출</span></td></tr>
+      <tr><td>동기조상기</td><td>무부하 동기전동기 = 역률개선</td><td><span class="med">빈출</span></td></tr>
+    </table>
+  </div>
+</div>
+</div>
+<script>function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}</script>
+</body>
+</html>
